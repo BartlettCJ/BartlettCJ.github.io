@@ -28,6 +28,7 @@ from PIL import Image  # Pillow: a figure's pixel size, for its width and height
 ROOT = Path(__file__).resolve().parent.parent  # the site folder (repository root)
 # Page URL -> (image URL, title, caption) for each figure shown on a page, for the image sitemap.
 FIGURES = {}
+WEB_FIGURE_WIDTH = 1600  # pixel width of the copy a page shows; the link opens the full-size original
 META = json.loads((Path(__file__).parent / "datacite_meta.json").read_text(encoding="utf-8"))
 
 SITE = {
@@ -616,6 +617,15 @@ def build_edition_page(work, ed):
         shutil.copyfile(fig["src"], out_dir / fig["name"])
         with Image.open(fig["src"]) as im:
             fw, fh = im.size
+            # A web-sized copy is what the page shows, linking to the full-size PNG (owner, 2026-12-01: the
+            # 5400-pixel, 2.8 MB original was the only image on the page, and Google Images had none of the site's
+            # pictures). A light page and a normal-sized image are easier for image search to take up.
+            web_name = Path(fig["name"]).stem + f"-{WEB_FIGURE_WIDTH}.jpg"
+            ww, wh = WEB_FIGURE_WIDTH, round(fh * WEB_FIGURE_WIDTH / fw)
+            web_path = out_dir / web_name
+            if not web_path.exists() or web_path.stat().st_mtime < Path(fig["src"]).stat().st_mtime:
+                im.convert("RGB").resize((ww, wh), Image.LANCZOS).save(
+                    web_path, quality=88, optimize=True, progressive=True)
         # The description file: a three-line head (title, a note for screen-reader users, version and
         # licence), then a one-paragraph summary, then the panel-by-panel description.
         paras = [p.strip() for p in fig["desc"].read_text(encoding="utf-8-sig").replace("\r\n", "\n").split("\n\n")
@@ -624,7 +634,7 @@ def build_edition_page(work, ed):
         fig_url = url + fig["name"]
         figure_html = f"""
 <figure class="paper-figure">
-<a href="{E(fig['name'])}"><img src="{E(fig['name'])}" width="{fw}" height="{fh}" loading="lazy" decoding="async" alt="{E(summary)}"></a>
+<a href="{E(fig['name'])}"><img src="{E(web_name)}" width="{ww}" height="{wh}" decoding="async" alt="{E(summary)}"></a>
 <figcaption><strong>{gene_italic(fig_title)}</strong></figcaption>
 </figure>
 <details class="figure-description"><summary lang="en">Description of the figure</summary>
@@ -633,12 +643,12 @@ def build_edition_page(work, ed):
 <p class="figure-download" lang="en"><a href="{E(fig['name'])}" download data-goatcounter-click="figure-{work['id']}-{ed['lang']}">Download the figure</a> (PNG, {fw}&#8239;×&#8239;{fh} pixels, {E(ed['licence'][0])})</p>"""
         ld["image"] = {"@type": "ImageObject", "contentUrl": fig_url, "url": fig_url, "name": fig_title,
                        "caption": summary, "width": fw, "height": fh, "encodingFormat": "image/png",
-                       "inLanguage": ed["lang"], "license": ed["licence"][1]}
+                       "inLanguage": ed["lang"], "license": ed["licence"][1], "thumbnailUrl": url + web_name}
         head = head.replace('<script type="application/ld+json">', f'<meta property="og:image" content="{E(fig_url)}">\n'
                             f'<meta property="og:image:alt" content="{E(fig_title)}">\n<script type="application/ld+json">', 1)
         head = head.rsplit('<script type="application/ld+json">', 1)[0] + \
             f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
-        FIGURES[url] = (fig_url, fig_title, summary)
+        FIGURES[url] = (fig_url, fig_title, summary, url + web_name)
     cite = edition_cite(work, ed, m)
     shown_title, shown_sub = shown_titles(work, m)
     doi_link = f'<a href="https://doi.org/{m["doi"]}">https://doi.org/{m["doi"]}</a>'
@@ -803,7 +813,8 @@ def build():
     # Image entries let search engines find each language's figure (owner, 2026-10-25).
     sitemap = "".join(
         f"<url><loc>{E(u)}</loc>"
-        + (f"<image:image><image:loc>{E(FIGURES[u][0])}</image:loc></image:image>" if u in FIGURES else "")
+        + (f"<image:image><image:loc>{E(FIGURES[u][3])}</image:loc></image:image>"
+           f"<image:image><image:loc>{E(FIGURES[u][0])}</image:loc></image:image>" if u in FIGURES else "")
         + "</url>" for u in built)
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
