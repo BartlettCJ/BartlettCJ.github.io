@@ -339,7 +339,8 @@ WORKS = [
         "split_title": True,
         "note_html": 'Companion to <a href="/papers/one-ring-to-host-it-all/"><i>One Ring to Host It All</i></a>. '
                      'The Zenodo record also holds the archive: the LaTeX source, the checking programs with their '
-                     'recorded outputs, and a Lean 4 project for the first theorem (code under the MIT licence).',
+                     'recorded outputs, and a Lean 4 project for the first theorem (code under the MIT licence); '
+                     'the Lean proof is also on <a href="https://github.com/BartlettCJ/return-of-the-ring-lean">GitHub</a>.',
         "editions": [{
             "lang": "en", "key": "return-of-the-ring", "dir": "",
             "pdf_src": Path(r"C:\SiHMath\output\Return_of_the_Ring_v1.01.pdf"),
