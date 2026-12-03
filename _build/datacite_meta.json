@@ -3387,5 +3387,165 @@
     ]
    }
   ]
+ },
+ "the-anchored-ring-ja": {
+  "doi": "10.5281/zenodo.24784868",
+  "titles": [
+   {
+    "title": "錨を備えた輪 : 最小の供給、最良のホスト、ランダムな配置"
+   }
+  ],
+  "descriptions": [
+   {
+    "description": "可視規則は、有限個の可視状態のそれぞれを次の状態へ送る。ホストは根底の位置からなる一つ以上の円環で構成され、各位置は一つの可視状態を示す。ある位置に、その円環上で続くt個の位置が規則の指定どおりの状態を示すとき、その位置は期間tに対する良い始点である。ビーズの輪と、それぞれの色の後にどの色が来るかを指定する規則を思い描けばよい。先行論文『すべてを宿す一つの輪』は、与えられた位置の供給で、一つの期間について指定数の良い始点をホストできるかどうかを判定する。本論文は、さらに3つの問いを扱う。さまざまな期間の良い始点からなる要求のリストに対して、どの供給で足り、そのうちどれが最小か。供給を固定したとき、最良のホストは何か。そして、ランダムに配置したホストは何を達成するか。\n第I部。十分な供給は、錨付きカウントダウンという短い漸化式で記述される。最長の期間から数え下げると、各状態の各残り期間における位置の数は、要求される始点の数以上であり、そこへ続く位置の数以上でなければならない。正の期間の要求をその状態のどれかが担う規則の各ループでは、錨と呼ぶ一つの確保された連続区間が、上の水準で必要なものに、各水準で一つの位置を加える。空でない供給が一つのサイクルに対して十分であるのは、規則の一つのループの整数周からなり、各状態の位置が少なくとも要求数だけあるか、または、何らかの錨の選択によるカウントダウンの結果以上であるとき、かつそのときに限る。一つのサイクルに対する最小の供給は存在するとは限らない。何かが要求されており、ホストが任意の数のサイクルからなってよいときは、錨を除いた同じ漸化式が、すべての状態で同時に最小となる供給を与える。正の割当が少なくとも一つある任意の有限な要求文字列の族についても、最小の供給が存在する。規則の文字列と任意の文字列に対する、この2つの最小供給の結果は、証明支援系Lean 4でも証明されており、その形式的証明はアーカイブに収められている。\n『すべてを宿す一つの輪』の証明書は、0を含む異なる期間ごとに整数のリストを2つ用いることで、混在する期間へ拡張される。供給と要求が整数であるとき、その不等式の実数解から整数解が得られる。一つの期間の場合には、これによって『輪の帰還』の主たる含意が再び得られ、本論文ではカウントダウンから数行で証明する。\n期間は天文学的に大きくてもよい。閉じた式によって、期間の大きさに依存しないステップ数でカウントダウンを評価できる。位置が天文学的な数に及ぶホストも、書き下すことができる。供給が一つのサイクルに対して十分であるときはいつでも、その供給で要求を満たすサイクルのうち少なくとも一つを、繰り返される連続区間のリストとして、高々2bn項で記述できる。ここでnは状態数、bは、0が要求されているかどうかによらず0を数え入れた、異なる期間の数である。また、(n−1)(b−1)項を必要とする例がある。\n第II部。今度は供給を固定する。供給が許す、規則に従う最長の連続区間を取り、次に残りが許す最長のものを取り、同様に続ける。これらの連続区間の長さは、規則がどのようなものであっても、同じ長さの候補をどのように選んでも、同じ供給をもつ他のあらゆる連続区間の族の長さを優越する。それらから作るサイクルは、すべての期間で同時に最も多くの良い始点をもち、規則を破るステップが最も少ない。ホストが高々k個のサイクルからなってよく、供給全体を規則の高々k個のループへ閉じられるなら、すべての位置がすべての期間に対する良い始点である。それ以外では、各期間に対する良い始点の最良の数は、これらの連続区間がもつ数に、規則のループに専用のサイクルを与えることによる最大の利得を加えた数である。選ぶのはk−1個であり、全状態に供給があるループがそれより少なければ、そのすべてである。また、一つのホストがすべての期間に対して最良となるのがいつかを、厳密に決定する。サイクルのすべての連続区間に指定された長さをもたせられるかどうかの判定は、状態数を入力の一部としたとき、すでにすべての状態をその場にとどめる規則に対して強い意味でNP完全である。\n第III部。最後に、供給をランダムに配置する。厳密な式により、良い始点の数が指定された番号付きの配置を数える。ランダムな配置の良い始点の数には明示的な分散があり、その平均の近くに集中する。少なくとも2つの状態上の固定された規則について、すべての状態の割合が0から正の距離を保つとき、規則に従う最長の連続区間の長さは、1に近づく確率で対数的である。各割合が収束し、そのうち少なくとも2つが正であり、期間が限りなく増大するものの供給よりも遅く増大するとする。このとき、位置の少なくとも一定の割合が良い始点となる配置は、その割合が規則のループに保持できる割合を下回るとき、指数的にまれであり、その指数は厳密に求まる。",
+    "descriptionType": "Abstract"
+   },
+   {
+    "description": "Japanese translation of the English working paper The Anchored Ring: Least Supplies, Best Hosts and Random Arrangements, version 1.0 (DOI 10.5281/zenodo.24731159), made by AI systems under the author's direction. The English is authoritative where the two differ. The archive attached here is the English record's archive, unchanged and in English: the LaTeX source, the programs that check the paper's statements with their recorded outputs, and the Lean 4 project.\nThird paper of a series: companion to One Ring to Host It All (English, DOI 10.5281/zenodo.23755207; Japanese translation すべてを宿す一つの輪, DOI 10.5281/zenodo.23874751) and Return of the Ring (English, DOI 10.5281/zenodo.24121981; Japanese translation 輪の帰還, DOI 10.5281/zenodo.24195709), motivated by Something is happening: Occurrence Theory (DOI 10.5281/zenodo.22875288).\nAuthor's website: bartlettcj.github.io",
+    "descriptionType": "Other"
+   }
+  ],
+  "language": "ja",
+  "publicationYear": 2026,
+  "dates": [
+   {
+    "date": "2026-12-03",
+    "dateType": "Issued"
+   }
+  ],
+  "rights": [
+   {
+    "rights": "Creative Commons Attribution 4.0 International",
+    "rightsUri": "https://creativecommons.org/licenses/by/4.0/legalcode",
+    "schemeUri": "https://spdx.org/licenses/",
+    "rightsIdentifier": "cc-by-4.0",
+    "rightsIdentifierScheme": "SPDX"
+   },
+   {
+    "rights": "© 2026 Chris Bartlett",
+    "rightsUri": "http://rightsstatements.org/vocab/InC/1.0/"
+   }
+  ],
+  "types": {
+   "ris": "RPRT",
+   "bibtex": "article",
+   "citeproc": "article-journal",
+   "schemaOrg": "ScholarlyArticle",
+   "resourceType": "Working paper",
+   "resourceTypeGeneral": "Text"
+  },
+  "version": "1.0",
+  "subjects": [
+   "関数グラフ",
+   "巡回文字列",
+   "重複度をもつ文字列",
+   "厳密容量",
+   "整数証明書",
+   "整数丸め",
+   "最小最大定理",
+   "コンパクトな表現",
+   "優越順序",
+   "貪欲アルゴリズム",
+   "連続区間",
+   "大偏差",
+   "エントロピー"
+  ],
+  "creators": [
+   {
+    "name": "Bartlett, Chris",
+    "nameType": "Personal",
+    "givenName": "Chris",
+    "familyName": "Bartlett",
+    "affiliation": [
+     "Independent Researcher"
+    ],
+    "nameIdentifiers": [
+     {
+      "nameIdentifier": "0009-0001-3323-0131",
+      "nameIdentifierScheme": "ORCID"
+     }
+    ]
+   }
+  ]
+ },
+ "the-anchored-ring-zh-hans": {
+  "doi": "10.5281/zenodo.24785196",
+  "titles": [
+   {
+    "title": "锚定之圈 : 最小供给、最佳宿主与随机排列"
+   }
+  ],
+  "descriptions": [
+   {
+    "description": "一条可见规则把有限多个可见状态中的每一个映到下一个状态。宿主由底层位置构成的一个或多个循环组成,每个位置显示一个可见状态;如果沿所在循环接下来的t个位置显示的内容符合规则,那么该位置就是持续时间t的良好起点。可以把它想成一圈珠子,加上一条规定每种颜色之后接哪种颜色的规则。前作《一圈承载一切》判定,给定的位置供给能否承载某一个持续时间所需的给定数量的良好起点。本文进一步提出三个问题。对于一份列出不同持续时间所需良好起点的清单,哪些供给足够,哪一种最小?供给固定时,怎样的宿主最好?随机排列的宿主又能做到什么?\n第一部分。哪些供给足够,由一个简短的递推式描述,即锚定倒计数。从最长的持续时间开始向下计数,在每个剩余持续时间上,每个状态的位置数既必须至少等于所需的起点数,也必须至少等于通向它的位置数。对于规则的每个圈,只要圈上某个状态带有正持续时间的要求,就预留一个连续段作为锚;它在每个层级上,给上一层级所需的位置再增加一个位置。非空供给足以组成单个循环,当且仅当它是规则的某一个圈的若干完整周,且每个状态的位置数至少达到要求,或者它至少达到某种锚的选择所得的倒计数结果。单个循环的最小供给未必存在。当有要求需要满足、且允许宿主包含任意数量的循环时,去掉锚的同一个递推式同时给出每个状态的最小供给。对于任意有限的所需词族,只要至少有一个配额为正,也存在最小供给。这两条最小供给结果,一条针对规则的词,一条针对任意词,也都在Lean 4证明助手中得到证明,形式化证明收录在存档中。\n《一圈承载一切》的证书可推广到混合持续时间,每个不同的持续时间,包括零,使用两个整数列表。对于整数供给和要求,其不等式的实数解能给出整数解。对于单个持续时间,这重新得到《圈之归来》的主要蕴涵,本文用倒计数只需几行便能证明。\n持续时间可以大到天文数字。一个闭式公式能用不依赖于持续时间大小的步数算出倒计数。即使宿主的位置数大到天文数字,仍然能够把它写下来:只要某种供给足以组成单个循环,就存在一个使用该供给并满足要求的循环,可以写成重复连续段的列表,列表至多有2bn个条目,其中n为状态数,b为不同持续时间的个数,无论是否要求持续时间零,都把它计入;而有些例子需要(n−1)(b−1)个条目。\n第二部分。现在固定供给。先取供给所允许且遵循规则的最长连续段,再取剩余供给所允许的最长连续段,依此类推。无论规则是什么,也无论并列时如何选择,这些连续段的长度都支配具有相同供给的任何其他连续段族的长度;由它们组成的循环同时对每个持续时间都具有最多的良好起点,并具有最少的违背规则的步数。如果宿主允许包含至多k个循环,而且供给能够完全闭合成规则的至多k个圈,那么每个位置对每个持续时间都是良好起点。否则,每个持续时间的最佳良好起点数,等于这些连续段给出的数量,加上为规则的圈各自安排独立循环所能带来的最大增益:安排k−1个圈,若供给齐全的圈更少,就安排所有这些圈;并且可以精确判定,什么时候存在一个宿主对每个持续时间都最好。判定一个循环的所有连续段能否具有指定长度,是强NP完全问题;即使规则让每个状态都留在原处,只要状态数是输入的一部分,也已经如此。\n第三部分。最后,将供给随机排列。精确公式计数具有给定良好起点数的带编号排列。随机排列的良好起点数具有显式方差,并集中在均值附近。对于至少两个状态上的固定规则,当每个状态所占的供给份额始终与零保持正距离时,以趋于1的概率,遵循规则的最长连续段具有对数级长度。假设各状态的份额趋于确定值,至少两个极限为正,且持续时间无界增长,但增长速度慢于供给。那么,如果至少有固定比例的位置是良好起点,且这个比例低于规则的圈所能容纳的比例,这样的排列就按指数速度变得稀少,其指数可以精确给出。",
+    "descriptionType": "Abstract"
+   },
+   {
+    "description": "Simplified Chinese translation of the English working paper The Anchored Ring: Least Supplies, Best Hosts and Random Arrangements, version 1.0 (DOI 10.5281/zenodo.24731159), made by AI systems under the author's direction. The English is authoritative where the two differ. The archive attached here is the English record's archive, unchanged and in English: the LaTeX source, the programs that check the paper's statements with their recorded outputs, and the Lean 4 project.\nThird paper of a series: companion to One Ring to Host It All (English, DOI 10.5281/zenodo.23755207; Simplified Chinese translation 一圈承载一切, DOI 10.5281/zenodo.23876142) and Return of the Ring (English, DOI 10.5281/zenodo.24121981; Simplified Chinese translation 圈之归来, DOI 10.5281/zenodo.24195717), motivated by Something is happening: Occurrence Theory (DOI 10.5281/zenodo.22875288).\nAuthor's website: bartlettcj.github.io",
+    "descriptionType": "Other"
+   }
+  ],
+  "language": "zh",
+  "publicationYear": 2026,
+  "dates": [
+   {
+    "date": "2026-12-03",
+    "dateType": "Issued"
+   }
+  ],
+  "rights": [
+   {
+    "rights": "Creative Commons Attribution 4.0 International",
+    "rightsUri": "https://creativecommons.org/licenses/by/4.0/legalcode",
+    "schemeUri": "https://spdx.org/licenses/",
+    "rightsIdentifier": "cc-by-4.0",
+    "rightsIdentifierScheme": "SPDX"
+   },
+   {
+    "rights": "© 2026 Chris Bartlett",
+    "rightsUri": "http://rightsstatements.org/vocab/InC/1.0/"
+   }
+  ],
+  "types": {
+   "ris": "RPRT",
+   "bibtex": "article",
+   "citeproc": "article-journal",
+   "schemaOrg": "ScholarlyArticle",
+   "resourceType": "Working paper",
+   "resourceTypeGeneral": "Text"
+  },
+  "version": "1.0",
+  "subjects": [
+   "函数图",
+   "循环词",
+   "带重数的词",
+   "精确容量",
+   "整数证书",
+   "整数取整",
+   "极小极大定理",
+   "紧凑表示",
+   "优序",
+   "贪心算法",
+   "连续段",
+   "大偏差",
+   "熵"
+  ],
+  "creators": [
+   {
+    "name": "Bartlett, Chris",
+    "nameType": "Personal",
+    "givenName": "Chris",
+    "familyName": "Bartlett",
+    "affiliation": [
+     "Independent Researcher"
+    ],
+    "nameIdentifiers": [
+     {
+      "nameIdentifier": "0009-0001-3323-0131",
+      "nameIdentifierScheme": "ORCID"
+     }
+    ]
+   }
+  ]
  }
 }

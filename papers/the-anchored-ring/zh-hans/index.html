@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>锚定之圈 : 最小供给、最佳宿主与随机排列 | Chris Bartlett</title>
+<meta name="description" content="一条可见规则把有限多个可见状态中的每一个映到下一个状态。宿主由底层位置构成的一个或多个循环组成,每个位置显示一个可见状态;如果沿所在循环接下来的t个位置显示的内容符合规则,那么该位置就是持续时间t的良好起点。可以把它想成一圈珠子,加上一条规定每种颜色之后接哪种颜色的规则。前作《一圈承载一切》判定,给定的位置供给能否承载某一个持续时间所需的给定数量的良好起点。本文进一步提出三个问题。对于一份列出不同持续时间所需良好起点的清单,哪些供给足够,哪一种最小?供给固定时,怎样的宿主最好?随机排列的宿主又能做到什么? 第一部分。哪些供给足够,由一个简短的递推式描述,即锚定倒计数。从最长的持续时间开始向下计">
+<link rel="canonical" href="https://bartlettcj.github.io/papers/the-anchored-ring/zh-hans/">
+<link rel="stylesheet" href="../../../css/site.css">
+<meta name="citation_title" content="锚定之圈 : 最小供给、最佳宿主与随机排列">
+<meta name="citation_author" content="Bartlett, Chris">
+<meta name="citation_publication_date" content="2026/12/03">
+<meta name="citation_pdf_url" content="https://bartlettcj.github.io/papers/the-anchored-ring/zh-hans/the-anchored-ring-zh-hans.pdf">
+<meta name="citation_abstract_html_url" content="https://bartlettcj.github.io/papers/the-anchored-ring/zh-hans/">
+<meta name="citation_doi" content="10.5281/zenodo.24785196">
+<meta name="citation_language" content="zh-Hans">
+<meta name="citation_keywords" content="函数图">
+<meta name="citation_keywords" content="循环词">
+<meta name="citation_keywords" content="带重数的词">
+<meta name="citation_keywords" content="精确容量">
+<meta name="citation_keywords" content="整数证书">
+<meta name="citation_keywords" content="整数取整">
+<meta name="citation_keywords" content="极小极大定理">
+<meta name="citation_keywords" content="紧凑表示">
+<meta name="citation_keywords" content="优序">
+<meta name="citation_keywords" content="贪心算法">
+<meta name="citation_keywords" content="连续段">
+<meta name="citation_keywords" content="大偏差">
+<meta name="citation_keywords" content="熵">
+<link rel="alternate" hreflang="en" href="https://bartlettcj.github.io/papers/the-anchored-ring/">
+<link rel="alternate" hreflang="ja" href="https://bartlettcj.github.io/papers/the-anchored-ring/ja/">
+<link rel="alternate" hreflang="zh-Hans" href="https://bartlettcj.github.io/papers/the-anchored-ring/zh-hans/">
+<link rel="alternate" hreflang="x-default" href="https://bartlettcj.github.io/papers/the-anchored-ring/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "name": "锚定之圈 : 最小供给、最佳宿主与随机排列", "headline": "锚定之圈 : 最小供给、最佳宿主与随机排列", "inLanguage": "zh-Hans", "datePublished": "2026-12-03", "author": {"@type": "Person", "name": "Chris Bartlett", "sameAs": ["https://orcid.org/0009-0001-3323-0131", "https://substack.com/@asihopeium", "https://x.com/BartlettChrisJ", "https://www.linkedin.com/in/bartlettchris/", "https://github.com/BartlettCJ"]}, "identifier": "https://doi.org/10.5281/zenodo.24785196", "sameAs": "https://doi.org/10.5281/zenodo.24785196", "url": "https://bartlettcj.github.io/papers/the-anchored-ring/zh-hans/", "encoding": {"@type": "MediaObject", "contentUrl": "https://bartlettcj.github.io/papers/the-anchored-ring/zh-hans/the-anchored-ring-zh-hans.pdf", "encodingFormat": "application/pdf"}, "license": "https://creativecommons.org/licenses/by/4.0/", "translationOfWork": {"@type": "ScholarlyArticle", "url": "https://bartlettcj.github.io/papers/the-anchored-ring/"}}</script>
+</head>
+<body>
+<a class="skip" href="#main" lang="en">Skip to content</a>
+<header class="site" lang="en">
+  <a class="brand" href="../../../index.html">Chris Bartlett</a>
+  <nav aria-label="Sections"><a href="../../../index.html">Home</a><a href="../../../ai.html">AI</a><a href="../../../science.html">Science</a><a href="../../../other.html">Other</a><a href="../../../contact.html">Contact</a></nav>
+</header>
+<main id="main">
+<article class="paper">
+<header class="paper-head">
+<p class="kind" lang="en">Working paper</p>
+<h1>锚定之圈</h1>
+<p class="subtitle">最小供给、最佳宿主与随机排列</p>
+<p class="engtitle" lang="en">English title: The Anchored Ring: Least Supplies, Best Hosts and Random Arrangements</p>
+<p class="byline" lang="en">Chris Bartlett · <a href="https://orcid.org/0009-0001-3323-0131">ORCID 0009-0001-3323-0131</a></p>
+<p class="dateline" lang="en">Working paper, version 1.0. Translation published 3 December 2026.</p>
+</header>
+<div class="paper-body">
+<div class="paper-main">
+<p class="note" lang="en">Third paper of the series, after <a href="/papers/one-ring-to-host-it-all/zh-hans/"><i>One Ring to Host It All</i></a> and <a href="/papers/return-of-the-ring/zh-hans/"><i>Return of the Ring</i></a>. The Zenodo record also holds the archive: the LaTeX source, the checking programs with their recorded outputs, and a Lean 4 project for Proposition 24.1 and the least supply of Theorem 1.4 (code under the MIT licence); the Lean proofs are also on <a href="https://github.com/BartlettCJ/anchored-ring-lean-repository">GitHub</a>.</p>
+<h2 lang="en">Abstract</h2>
+<p class="abstract">一条可见规则把有限多个可见状态中的每一个映到下一个状态。宿主由底层位置构成的一个或多个循环组成,每个位置显示一个可见状态;如果沿所在循环接下来的t个位置显示的内容符合规则,那么该位置就是持续时间t的良好起点。可以把它想成一圈珠子,加上一条规定每种颜色之后接哪种颜色的规则。前作《一圈承载一切》判定,给定的位置供给能否承载某一个持续时间所需的给定数量的良好起点。本文进一步提出三个问题。对于一份列出不同持续时间所需良好起点的清单,哪些供给足够,哪一种最小?供给固定时,怎样的宿主最好?随机排列的宿主又能做到什么?</p>
+<p class="abstract">第一部分。哪些供给足够,由一个简短的递推式描述,即锚定倒计数。从最长的持续时间开始向下计数,在每个剩余持续时间上,每个状态的位置数既必须至少等于所需的起点数,也必须至少等于通向它的位置数。对于规则的每个圈,只要圈上某个状态带有正持续时间的要求,就预留一个连续段作为锚;它在每个层级上,给上一层级所需的位置再增加一个位置。非空供给足以组成单个循环,当且仅当它是规则的某一个圈的若干完整周,且每个状态的位置数至少达到要求,或者它至少达到某种锚的选择所得的倒计数结果。单个循环的最小供给未必存在。当有要求需要满足、且允许宿主包含任意数量的循环时,去掉锚的同一个递推式同时给出每个状态的最小供给。对于任意有限的所需词族,只要至少有一个配额为正,也存在最小供给。这两条最小供给结果,一条针对规则的词,一条针对任意词,也都在Lean 4证明助手中得到证明,形式化证明收录在存档中。</p>
+<p class="abstract">《一圈承载一切》的证书可推广到混合持续时间,每个不同的持续时间,包括零,使用两个整数列表。对于整数供给和要求,其不等式的实数解能给出整数解。对于单个持续时间,这重新得到《圈之归来》的主要蕴涵,本文用倒计数只需几行便能证明。</p>
+<p class="abstract">持续时间可以大到天文数字。一个闭式公式能用不依赖于持续时间大小的步数算出倒计数。即使宿主的位置数大到天文数字,仍然能够把它写下来:只要某种供给足以组成单个循环,就存在一个使用该供给并满足要求的循环,可以写成重复连续段的列表,列表至多有2bn个条目,其中n为状态数,b为不同持续时间的个数,无论是否要求持续时间零,都把它计入;而有些例子需要(n−1)(b−1)个条目。</p>
+<p class="abstract">第二部分。现在固定供给。先取供给所允许且遵循规则的最长连续段,再取剩余供给所允许的最长连续段,依此类推。无论规则是什么,也无论并列时如何选择,这些连续段的长度都支配具有相同供给的任何其他连续段族的长度;由它们组成的循环同时对每个持续时间都具有最多的良好起点,并具有最少的违背规则的步数。如果宿主允许包含至多k个循环,而且供给能够完全闭合成规则的至多k个圈,那么每个位置对每个持续时间都是良好起点。否则,每个持续时间的最佳良好起点数,等于这些连续段给出的数量,加上为规则的圈各自安排独立循环所能带来的最大增益:安排k−1个圈,若供给齐全的圈更少,就安排所有这些圈;并且可以精确判定,什么时候存在一个宿主对每个持续时间都最好。判定一个循环的所有连续段能否具有指定长度,是强NP完全问题;即使规则让每个状态都留在原处,只要状态数是输入的一部分,也已经如此。</p>
+<p class="abstract">第三部分。最后,将供给随机排列。精确公式计数具有给定良好起点数的带编号排列。随机排列的良好起点数具有显式方差,并集中在均值附近。对于至少两个状态上的固定规则,当每个状态所占的供给份额始终与零保持正距离时,以趋于1的概率,遵循规则的最长连续段具有对数级长度。假设各状态的份额趋于确定值,至少两个极限为正,且持续时间无界增长,但增长速度慢于供给。那么,如果至少有固定比例的位置是良好起点,且这个比例低于规则的圈所能容纳的比例,这样的排列就按指数速度变得稀少,其指数可以精确给出。</p>
+<h2 lang="en">How to cite</h2>
+<p class="cite">Bartlett C. 锚定之圈 : 最小供给、最佳宿主与随机排列. Version 1.0. Zenodo, 3 December 2026. <a href="https://doi.org/10.5281/zenodo.24785196">https://doi.org/10.5281/zenodo.24785196</a></p>
+</div>
+<aside class="paper-side" lang="en">
+<p class="actions"><a class="button secondary" href="https://doi.org/10.5281/zenodo.24785196" data-goatcounter-click="zenodo-the-anchored-ring-zh-Hans" data-goatcounter-title="Zenodo: 锚定之圈 : 最小供给、最佳宿主与随机排列 (zh-Hans)">Zenodo</a> <a class="button" href="the-anchored-ring-zh-hans.pdf" data-goatcounter-click="pdf-the-anchored-ring-zh-Hans" data-goatcounter-title="PDF: 锚定之圈 : 最小供给、最佳宿主与随机排列 (zh-Hans)">Read the PDF</a></p>
+<p class="licence">Licence: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+<section class="editions" lang="en"><h2>Read in</h2><ul class="langs"><li><a href="../../../papers/the-anchored-ring/" lang="en">English</a></li><li><a href="../../../papers/the-anchored-ring/ja/" lang="ja">日本語</a></li><li aria-current="page"><a href="../../../papers/the-anchored-ring/zh-hans/" lang="zh-Hans">简体中文</a></li></ul></section>
+</aside>
+</div>
+</article>
+</main>
+<footer class="site" lang="en">
+  <p><a href="https://orcid.org/0009-0001-3323-0131" rel="me">ORCID</a> · <a href="https://substack.com/@asihopeium" rel="me">Substack</a> · <a href="https://x.com/BartlettChrisJ" rel="me">X</a> · <a href="https://www.linkedin.com/in/bartlettchris/" rel="me">LinkedIn</a> · <a href="https://github.com/BartlettCJ" rel="me">GitHub</a></p>
+</footer>
+<script data-goatcounter="https://lczfxkzcq3qcjifb.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

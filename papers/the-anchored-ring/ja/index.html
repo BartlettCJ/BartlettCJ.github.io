@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>錨を備えた輪 : 最小の供給、最良のホスト、ランダムな配置 | Chris Bartlett</title>
+<meta name="description" content="可視規則は、有限個の可視状態のそれぞれを次の状態へ送る。ホストは根底の位置からなる一つ以上の円環で構成され、各位置は一つの可視状態を示す。ある位置に、その円環上で続くt個の位置が規則の指定どおりの状態を示すとき、その位置は期間tに対する良い始点である。ビーズの輪と、それぞれの色の後にどの色が来るかを指定する規則を思い描けばよい。先行論文『すべてを宿す一つの輪』は、与えられた位置の供給で、一つの期間について指定数の良い始点をホストできるかどうかを判定する。本論文は、さらに3つの問いを扱う。さまざまな期間の良い始点からなる要求のリストに対して、どの供給で足り、そのうちどれが最小か。供給を固定したと">
+<link rel="canonical" href="https://bartlettcj.github.io/papers/the-anchored-ring/ja/">
+<link rel="stylesheet" href="../../../css/site.css">
+<meta name="citation_title" content="錨を備えた輪 : 最小の供給、最良のホスト、ランダムな配置">
+<meta name="citation_author" content="Bartlett, Chris">
+<meta name="citation_publication_date" content="2026/12/03">
+<meta name="citation_pdf_url" content="https://bartlettcj.github.io/papers/the-anchored-ring/ja/the-anchored-ring-ja.pdf">
+<meta name="citation_abstract_html_url" content="https://bartlettcj.github.io/papers/the-anchored-ring/ja/">
+<meta name="citation_doi" content="10.5281/zenodo.24784868">
+<meta name="citation_language" content="ja">
+<meta name="citation_keywords" content="関数グラフ">
+<meta name="citation_keywords" content="巡回文字列">
+<meta name="citation_keywords" content="重複度をもつ文字列">
+<meta name="citation_keywords" content="厳密容量">
+<meta name="citation_keywords" content="整数証明書">
+<meta name="citation_keywords" content="整数丸め">
+<meta name="citation_keywords" content="最小最大定理">
+<meta name="citation_keywords" content="コンパクトな表現">
+<meta name="citation_keywords" content="優越順序">
+<meta name="citation_keywords" content="貪欲アルゴリズム">
+<meta name="citation_keywords" content="連続区間">
+<meta name="citation_keywords" content="大偏差">
+<meta name="citation_keywords" content="エントロピー">
+<link rel="alternate" hreflang="en" href="https://bartlettcj.github.io/papers/the-anchored-ring/">
+<link rel="alternate" hreflang="ja" href="https://bartlettcj.github.io/papers/the-anchored-ring/ja/">
+<link rel="alternate" hreflang="zh-Hans" href="https://bartlettcj.github.io/papers/the-anchored-ring/zh-hans/">
+<link rel="alternate" hreflang="x-default" href="https://bartlettcj.github.io/papers/the-anchored-ring/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "name": "錨を備えた輪 : 最小の供給、最良のホスト、ランダムな配置", "headline": "錨を備えた輪 : 最小の供給、最良のホスト、ランダムな配置", "inLanguage": "ja", "datePublished": "2026-12-03", "author": {"@type": "Person", "name": "Chris Bartlett", "sameAs": ["https://orcid.org/0009-0001-3323-0131", "https://substack.com/@asihopeium", "https://x.com/BartlettChrisJ", "https://www.linkedin.com/in/bartlettchris/", "https://github.com/BartlettCJ"]}, "identifier": "https://doi.org/10.5281/zenodo.24784868", "sameAs": "https://doi.org/10.5281/zenodo.24784868", "url": "https://bartlettcj.github.io/papers/the-anchored-ring/ja/", "encoding": {"@type": "MediaObject", "contentUrl": "https://bartlettcj.github.io/papers/the-anchored-ring/ja/the-anchored-ring-ja.pdf", "encodingFormat": "application/pdf"}, "license": "https://creativecommons.org/licenses/by/4.0/", "translationOfWork": {"@type": "ScholarlyArticle", "url": "https://bartlettcj.github.io/papers/the-anchored-ring/"}}</script>
+</head>
+<body>
+<a class="skip" href="#main" lang="en">Skip to content</a>
+<header class="site" lang="en">
+  <a class="brand" href="../../../index.html">Chris Bartlett</a>
+  <nav aria-label="Sections"><a href="../../../index.html">Home</a><a href="../../../ai.html">AI</a><a href="../../../science.html">Science</a><a href="../../../other.html">Other</a><a href="../../../contact.html">Contact</a></nav>
+</header>
+<main id="main">
+<article class="paper">
+<header class="paper-head">
+<p class="kind" lang="en">Working paper</p>
+<h1>錨を備えた輪</h1>
+<p class="subtitle">最小の供給、最良のホスト、ランダムな配置</p>
+<p class="engtitle" lang="en">English title: The Anchored Ring: Least Supplies, Best Hosts and Random Arrangements</p>
+<p class="byline" lang="en">Chris Bartlett · <a href="https://orcid.org/0009-0001-3323-0131">ORCID 0009-0001-3323-0131</a></p>
+<p class="dateline" lang="en">Working paper, version 1.0. Translation published 3 December 2026.</p>
+</header>
+<div class="paper-body">
+<div class="paper-main">
+<p class="note" lang="en">Third paper of the series, after <a href="/papers/one-ring-to-host-it-all/ja/"><i>One Ring to Host It All</i></a> and <a href="/papers/return-of-the-ring/ja/"><i>Return of the Ring</i></a>. The Zenodo record also holds the archive: the LaTeX source, the checking programs with their recorded outputs, and a Lean 4 project for Proposition 24.1 and the least supply of Theorem 1.4 (code under the MIT licence); the Lean proofs are also on <a href="https://github.com/BartlettCJ/anchored-ring-lean-repository">GitHub</a>.</p>
+<h2 lang="en">Abstract</h2>
+<p class="abstract">可視規則は、有限個の可視状態のそれぞれを次の状態へ送る。ホストは根底の位置からなる一つ以上の円環で構成され、各位置は一つの可視状態を示す。ある位置に、その円環上で続くt個の位置が規則の指定どおりの状態を示すとき、その位置は期間tに対する良い始点である。ビーズの輪と、それぞれの色の後にどの色が来るかを指定する規則を思い描けばよい。先行論文『すべてを宿す一つの輪』は、与えられた位置の供給で、一つの期間について指定数の良い始点をホストできるかどうかを判定する。本論文は、さらに3つの問いを扱う。さまざまな期間の良い始点からなる要求のリストに対して、どの供給で足り、そのうちどれが最小か。供給を固定したとき、最良のホストは何か。そして、ランダムに配置したホストは何を達成するか。</p>
+<p class="abstract">第I部。十分な供給は、錨付きカウントダウンという短い漸化式で記述される。最長の期間から数え下げると、各状態の各残り期間における位置の数は、要求される始点の数以上であり、そこへ続く位置の数以上でなければならない。正の期間の要求をその状態のどれかが担う規則の各ループでは、錨と呼ぶ一つの確保された連続区間が、上の水準で必要なものに、各水準で一つの位置を加える。空でない供給が一つのサイクルに対して十分であるのは、規則の一つのループの整数周からなり、各状態の位置が少なくとも要求数だけあるか、または、何らかの錨の選択によるカウントダウンの結果以上であるとき、かつそのときに限る。一つのサイクルに対する最小の供給は存在するとは限らない。何かが要求されており、ホストが任意の数のサイクルからなってよいときは、錨を除いた同じ漸化式が、すべての状態で同時に最小となる供給を与える。正の割当が少なくとも一つある任意の有限な要求文字列の族についても、最小の供給が存在する。規則の文字列と任意の文字列に対する、この2つの最小供給の結果は、証明支援系Lean 4でも証明されており、その形式的証明はアーカイブに収められている。</p>
+<p class="abstract">『すべてを宿す一つの輪』の証明書は、0を含む異なる期間ごとに整数のリストを2つ用いることで、混在する期間へ拡張される。供給と要求が整数であるとき、その不等式の実数解から整数解が得られる。一つの期間の場合には、これによって『輪の帰還』の主たる含意が再び得られ、本論文ではカウントダウンから数行で証明する。</p>
+<p class="abstract">期間は天文学的に大きくてもよい。閉じた式によって、期間の大きさに依存しないステップ数でカウントダウンを評価できる。位置が天文学的な数に及ぶホストも、書き下すことができる。供給が一つのサイクルに対して十分であるときはいつでも、その供給で要求を満たすサイクルのうち少なくとも一つを、繰り返される連続区間のリストとして、高々2bn項で記述できる。ここでnは状態数、bは、0が要求されているかどうかによらず0を数え入れた、異なる期間の数である。また、(n−1)(b−1)項を必要とする例がある。</p>
+<p class="abstract">第II部。今度は供給を固定する。供給が許す、規則に従う最長の連続区間を取り、次に残りが許す最長のものを取り、同様に続ける。これらの連続区間の長さは、規則がどのようなものであっても、同じ長さの候補をどのように選んでも、同じ供給をもつ他のあらゆる連続区間の族の長さを優越する。それらから作るサイクルは、すべての期間で同時に最も多くの良い始点をもち、規則を破るステップが最も少ない。ホストが高々k個のサイクルからなってよく、供給全体を規則の高々k個のループへ閉じられるなら、すべての位置がすべての期間に対する良い始点である。それ以外では、各期間に対する良い始点の最良の数は、これらの連続区間がもつ数に、規則のループに専用のサイクルを与えることによる最大の利得を加えた数である。選ぶのはk−1個であり、全状態に供給があるループがそれより少なければ、そのすべてである。また、一つのホストがすべての期間に対して最良となるのがいつかを、厳密に決定する。サイクルのすべての連続区間に指定された長さをもたせられるかどうかの判定は、状態数を入力の一部としたとき、すでにすべての状態をその場にとどめる規則に対して強い意味でNP完全である。</p>
+<p class="abstract">第III部。最後に、供給をランダムに配置する。厳密な式により、良い始点の数が指定された番号付きの配置を数える。ランダムな配置の良い始点の数には明示的な分散があり、その平均の近くに集中する。少なくとも2つの状態上の固定された規則について、すべての状態の割合が0から正の距離を保つとき、規則に従う最長の連続区間の長さは、1に近づく確率で対数的である。各割合が収束し、そのうち少なくとも2つが正であり、期間が限りなく増大するものの供給よりも遅く増大するとする。このとき、位置の少なくとも一定の割合が良い始点となる配置は、その割合が規則のループに保持できる割合を下回るとき、指数的にまれであり、その指数は厳密に求まる。</p>
+<h2 lang="en">How to cite</h2>
+<p class="cite">Bartlett C. 錨を備えた輪 : 最小の供給、最良のホスト、ランダムな配置. Version 1.0. Zenodo, 3 December 2026. <a href="https://doi.org/10.5281/zenodo.24784868">https://doi.org/10.5281/zenodo.24784868</a></p>
+</div>
+<aside class="paper-side" lang="en">
+<p class="actions"><a class="button secondary" href="https://doi.org/10.5281/zenodo.24784868" data-goatcounter-click="zenodo-the-anchored-ring-ja" data-goatcounter-title="Zenodo: 錨を備えた輪 : 最小の供給、最良のホスト、ランダムな配置 (ja)">Zenodo</a> <a class="button" href="the-anchored-ring-ja.pdf" data-goatcounter-click="pdf-the-anchored-ring-ja" data-goatcounter-title="PDF: 錨を備えた輪 : 最小の供給、最良のホスト、ランダムな配置 (ja)">Read the PDF</a></p>
+<p class="licence">Licence: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+<section class="editions" lang="en"><h2>Read in</h2><ul class="langs"><li><a href="../../../papers/the-anchored-ring/" lang="en">English</a></li><li aria-current="page"><a href="../../../papers/the-anchored-ring/ja/" lang="ja">日本語</a></li><li><a href="../../../papers/the-anchored-ring/zh-hans/" lang="zh-Hans">简体中文</a></li></ul></section>
+</aside>
+</div>
+</article>
+</main>
+<footer class="site" lang="en">
+  <p><a href="https://orcid.org/0009-0001-3323-0131" rel="me">ORCID</a> · <a href="https://substack.com/@asihopeium" rel="me">Substack</a> · <a href="https://x.com/BartlettChrisJ" rel="me">X</a> · <a href="https://www.linkedin.com/in/bartlettchris/" rel="me">LinkedIn</a> · <a href="https://github.com/BartlettCJ" rel="me">GitHub</a></p>
+</footer>
+<script data-goatcounter="https://lczfxkzcq3qcjifb.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

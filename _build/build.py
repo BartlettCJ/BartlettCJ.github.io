@@ -395,7 +395,22 @@ WORKS = [
             "licence": ("CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"),
             "cite": "Bartlett C. The Anchored Ring: Least Supplies, Best Hosts and Random Arrangements. "
                     "Version 1.0. Zenodo, 3 December 2026.",
-        }],
+        }] + [
+            # The Japanese and Simplified Chinese translations, each its own record (10.5281/zenodo.24784868 and
+            # 10.5281/zenodo.24785196, dated 3 December 2026), published by the owner and added here at his request.
+            # Each record also holds the English archive, unchanged. The PDFs are the records' own files
+            # (md5 d6514cff7a6443c1f7bf87d411b62558 and 6b9f78a46880ea411f114901b850827c, checked against Zenodo).
+            {
+                "lang": lang, "key": "the-anchored-ring-" + sub, "dir": sub,
+                "pdf_src": Path(r"C:\SiHMath\output") / f"The_Anchored_Ring_v1.0_{lang}.pdf",
+                "pdf_name": "the-anchored-ring-" + sub + ".pdf",
+                "date": "2026-12-03",
+                "date_line": "Working paper, version 1.0. Translation published 3\u00a0December\u00a02026.",
+                "licence": ("CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"),
+                "cite": None, "version": "1.0", "cite_date": "3 December 2026",
+            }
+            for lang, sub in (("ja", "ja"), ("zh-Hans", "zh-hans"))
+        ],
     },
 ]
 
