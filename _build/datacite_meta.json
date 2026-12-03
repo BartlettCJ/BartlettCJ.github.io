@@ -3300,5 +3300,92 @@
     ]
    }
   ]
+ },
+ "the-anchored-ring": {
+  "doi": "10.5281/zenodo.24731159",
+  "titles": [
+   {
+    "title": "The Anchored Ring: Least Supplies, Best Hosts and Random Arrangements"
+   }
+  ],
+  "descriptions": [
+   {
+    "description": "A visible rule sends each of finitely many visible states to a next state. A host consists of one or more circles of underlying positions, each showing one visible state, and a position is a good start for a duration t if the next t positions on its circle show what the rule prescribes. One may picture a ring of beads and a rule that says which colour comes after each colour. The earlier paper One Ring to Host It All decides whether a given supply of positions can host a given number of good starts for one duration. This paper asks three further questions. Which supplies are enough for a list of required good starts, of different durations, and which is the least? What is the best host when the supply is fixed? And what does a host arranged at random achieve?\nPart I. The supplies that are enough are described by a short recurrence, the anchored countdown. Counting down from the longest duration, the number of positions of each state at each remaining duration must be at least the number of starts required and at least the number of positions that lead into it. On each loop of the rule that carries a requirement of positive duration on one of its states, one reserved run, the anchor, adds one position at each level to what the level above needs. A nonempty supply is enough for one cycle exactly when it is whole turns of one loop of the rule with at least the required number of positions of every state, or is at least the outcome of the countdown for some choice of anchors. The choice matters little: the outcomes for two anchors differ by at most one position of each state. They can still be incomparable, so a least supply for one cycle need not exist. When something is required and the host may consist of any number of cycles, the same recurrence without anchors gives the least supply in every state at once, and a min-max formula of Dilworth type gives each state's share. A least supply also exists for any finite family of required words with at least one positive quota. Both least-supply results, for the words of a rule and for arbitrary words, are also proved in the Lean 4 proof assistant, and the formal proofs are in the archive. With positive prices and at most k cycles, the cycles beyond the first can each save the cost of one anchor while one cycle takes the remaining runs, and a host made entirely of whole turns of loops can cost less still.\nThe certificate of One Ring to Host It All extends to mixed durations, with two lists of whole numbers for each distinct duration, zero included. For whole-number supplies and requirements, a solution of its inequalities in real numbers yields one in whole numbers. For a single duration this recovers the main implication of Return of the Ring, proved here in a few lines from the countdown.\nDurations may be astronomically large. A closed formula evaluates the countdown in a number of steps that does not depend on their size, which gives least-cost hosts under lower and upper limits on each state. A host with astronomically many positions can still be written down: whenever a supply is enough for one cycle, some cycle that meets the requirements with that supply is a list of repeated runs with at most 2bn entries, for n states and b distinct durations counting zero whether or not it is required, and examples need (n−1)(b−1). Every good start of the cycle can be counted and located from the list alone.\nPart II. Now the supply is fixed. Take the longest run that the supply allows and that follows the rule, then the longest that the rest allows, and so on. The lengths of these runs dominate those of every other family of runs with the same supply, whatever the rule and however ties are broken, and the cycle made of them has the most good starts for every duration at once and the fewest steps that break the rule. If the host may consist of up to k cycles and the supply can be closed up entirely into at most k loops of the rule, every position is a good start for every duration. Otherwise the best number of good starts at each duration is that of these runs plus the largest gains from giving loops of the rule cycles of their own, k−1 of them or all the fully supplied loops if there are fewer, and it is determined exactly when one host is best for every duration. State by state there is in general no best host: three positions can force a choice on one cycle. For a duration of one step, every attainable set of lower limits state by state is described, for one cycle and for several. For rules in which every state leads to one state that stays where it is, the requirements one cycle can meet are described for any mixture of durations. Deciding whether a cycle can have prescribed lengths for all its runs is NP-complete in the strong sense, already for the rule that keeps every state where it is, with the number of states part of the input.\nPart III. Last, the supply is arranged at random. Exact formulas count the numbered arrangements with given numbers of good starts. The number of good starts of a random arrangement has an explicit variance and is concentrated about its mean. For a fixed rule on at least two states, when the share of every state stays bounded away from zero, the longest run that follows the rule has logarithmic length with probability tending to one, and at growing thresholds, at most logarithmic, where few runs are expected to reach them, the number of runs that do is close to a Poisson law. Suppose the shares settle down, at least two of them positive, and the duration grows without bound but more slowly than the supply. Then arrangements in which at least a fixed fraction of the positions, below what the loops of the rule can hold, are good starts are exponentially rare, with an exact exponent. When the duration is a fixed fraction of the supply, the exponent is found at the critical thresholds too, where one position more or less in the supply can change it.",
+    "descriptionType": "Abstract"
+   },
+   {
+    "description": "Working paper, version 1.0. Third paper of a series: companion to One Ring to Host It All (DOI 10.5281/zenodo.23755207) and Return of the Ring (DOI 10.5281/zenodo.24121981), motivated by Something is happening: Occurrence Theory (DOI 10.5281/zenodo.22875288).\nFiles: the paper (PDF), and an archive with its LaTeX source, the programs that check its statements with their recorded outputs, and a Lean 4 project that proves Proposition 24.1 and the least supply of Theorem 1.4. Text and data: CC BY 4.0. Code: MIT.\nAuthor's website: bartlettcj.github.io",
+    "descriptionType": "Other"
+   }
+  ],
+  "language": "en",
+  "publicationYear": 2026,
+  "dates": [
+   {
+    "date": "2026-12-03",
+    "dateType": "Issued"
+   }
+  ],
+  "rights": [
+   {
+    "rights": "Creative Commons Attribution 4.0 International",
+    "rightsUri": "https://creativecommons.org/licenses/by/4.0/legalcode",
+    "schemeUri": "https://spdx.org/licenses/",
+    "rightsIdentifier": "cc-by-4.0",
+    "rightsIdentifierScheme": "SPDX"
+   },
+   {
+    "rights": "MIT License",
+    "rightsUri": "https://opensource.org/licenses/MIT",
+    "schemeUri": "https://spdx.org/licenses/",
+    "rightsIdentifier": "mit",
+    "rightsIdentifierScheme": "SPDX"
+   },
+   {
+    "rights": "© 2026 Chris Bartlett",
+    "rightsUri": "http://rightsstatements.org/vocab/InC/1.0/"
+   }
+  ],
+  "types": {
+   "ris": "RPRT",
+   "bibtex": "article",
+   "citeproc": "article-journal",
+   "schemaOrg": "ScholarlyArticle",
+   "resourceType": "Working paper",
+   "resourceTypeGeneral": "Text"
+  },
+  "version": "1.0",
+  "subjects": [
+   "functional graphs",
+   "circular words",
+   "words with multiplicities",
+   "exact capacity",
+   "integer certificates",
+   "integer rounding",
+   "min-max theorems",
+   "compact representations",
+   "majorisation",
+   "greedy algorithms",
+   "runs",
+   "large deviations",
+   "entropy"
+  ],
+  "creators": [
+   {
+    "name": "Bartlett, Chris",
+    "nameType": "Personal",
+    "givenName": "Chris",
+    "familyName": "Bartlett",
+    "affiliation": [
+     "Independent Researcher"
+    ],
+    "nameIdentifiers": [
+     {
+      "nameIdentifier": "0009-0001-3323-0131",
+      "nameIdentifierScheme": "ORCID"
+     }
+    ]
+   }
+  ]
  }
 }

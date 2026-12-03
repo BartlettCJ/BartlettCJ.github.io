@@ -301,7 +301,8 @@ WORKS = [
         "note_html": 'Motivated by <a href="/papers/occurrence-theory/"><i>Something is happening: Occurrence '
                      'Theory</i></a>. The Zenodo record also holds the archive: the LaTeX source and figures, '
                      'and the verification code (MIT licence).'
-                     '<br>Its companion is <a href="/papers/return-of-the-ring/"><i>Return of the Ring</i></a>.',
+                     '<br>Its companions are <a href="/papers/return-of-the-ring/"><i>Return of the Ring</i></a> '
+                     'and <a href="/papers/the-anchored-ring/"><i>The Anchored Ring</i></a>.',
         "editions": [{
             "lang": "en", "key": "one-ring", "dir": "",
             "pdf_src": Path(r"C:\SiHMath\output\One_Ring_to_Host_It_All_v1.32.pdf"),
@@ -341,7 +342,9 @@ WORKS = [
         "note_html": 'Companion to <a href="/papers/one-ring-to-host-it-all/"><i>One Ring to Host It All</i></a>. '
                      'The Zenodo record also holds the archive: the LaTeX source, the checking programs with their '
                      'recorded outputs, and a Lean 4 project for the first theorem (code under the MIT licence); '
-                     'the Lean proof is also on <a href="https://github.com/BartlettCJ/return-of-the-ring-lean">GitHub</a>.',
+                     'the Lean proof is also on <a href="https://github.com/BartlettCJ/return-of-the-ring-lean">GitHub</a>.'
+                     '<br>The third paper of the series is '
+                     '<a href="/papers/the-anchored-ring/"><i>The Anchored Ring</i></a>.',
         "editions": [{
             "lang": "en", "key": "return-of-the-ring", "dir": "",
             "pdf_src": Path(r"C:\SiHMath\output\Return_of_the_Ring_v1.01.pdf"),
@@ -368,12 +371,38 @@ WORKS = [
             for lang, sub in (("ja", "ja"), ("zh-Hans", "zh-hans"))
         ],
     },
+    # Published on Zenodo by the owner on 3 December 2026 (10.5281/zenodo.24731159) and added here the same day at
+    # his request. The PDF is the record's own file (md5 21ebb462c32fbc5371e0bb27a23a680a, checked against Zenodo).
+    {
+        "id": "the-anchored-ring",
+        "section": "science",
+        "kind": "Working paper",
+        "path": "papers/the-anchored-ring/",
+        "split_title": True,
+        "note_html": 'Third paper of the series, after <a href="/papers/one-ring-to-host-it-all/"><i>One Ring to '
+                     'Host It All</i></a> and <a href="/papers/return-of-the-ring/"><i>Return of the Ring</i></a>. '
+                     'The Zenodo record also holds the archive: the LaTeX source, the checking programs with their '
+                     'recorded outputs, and a Lean 4 project for Proposition 24.1 and the least supply of '
+                     'Theorem 1.4 (code under the MIT licence); the Lean proofs are also on '
+                     '<a href="https://github.com/BartlettCJ/anchored-ring-lean-repository">GitHub</a>.',
+        "editions": [{
+            "lang": "en", "key": "the-anchored-ring", "dir": "",
+            "pdf_src": Path(r"C:\SiHMath\output\The_Anchored_Ring_v1.0.pdf"),
+            "pdf_name": "the-anchored-ring.pdf",
+            "date": "2026-12-03",
+            "date_line": "Working paper, version 1.0, 3\u00a0December\u00a02026.",
+            "licence": ("CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"),
+            "cite": "Bartlett C. The Anchored Ring: Least Supplies, Best Hosts and Random Arrangements. "
+                    "Version 1.0. Zenodo, 3 December 2026.",
+        }],
+    },
 ]
 
 # Works in order of importance, which sets the order of cards on the home page and on every section page (owner,
 # 2026-10-19: "My top 4 important works are probably SiH, Prom1, Data in motion, ZWS, Courtly love and then the rest").
 # Courtly Love is a book, listed after the works on its section page. A new work goes in this list, at his say.
-IMPORTANCE = ["occurrence-theory", "prom1", "data-in-motion", "zero-without-stasis", "one-ring", "return-of-the-ring"]
+IMPORTANCE = ["occurrence-theory", "prom1", "data-in-motion", "zero-without-stasis", "one-ring", "return-of-the-ring",
+              "the-anchored-ring"]
 
 # Order of the cards under "Recent work" on the home page (owner, 2026-10-09: PROM1 first; 2026-10-14: the two papers
 # published that day first; 2026-10-19: by importance, as above).
