@@ -372,7 +372,8 @@ WORKS = [
         ],
     },
     # Published on Zenodo by the owner on 3 December 2026 (10.5281/zenodo.24731159) and added here the same day at
-    # his request. The PDF is the record's own file (md5 21ebb462c32fbc5371e0bb27a23a680a, checked against Zenodo).
+    # his request. The PDF is the record's own file: first md5 21ebb462c32fbc5371e0bb27a23a680a; replaced the same
+    # day, at his request, by the edition with figures, md5 74daa65fa9ee8a20569137f4b5560468 (same name and DOI).
     {
         "id": "the-anchored-ring",
         "section": "science",
