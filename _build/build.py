@@ -688,7 +688,12 @@ def build_edition_page(work, ed):
 <p class="figure-download" lang="en"><a href="{E(fig['name'])}" download data-goatcounter-click="figure-{work['id']}-{ed['lang']}">Download the figure</a> (PNG, {fw}&#8239;×&#8239;{fh} pixels, {E(ed['licence'][0])})</p>"""
         ld["image"] = {"@type": "ImageObject", "contentUrl": fig_url, "url": fig_url, "name": fig_title,
                        "caption": summary, "width": fw, "height": fh, "encodingFormat": "image/png",
-                       "inLanguage": ed["lang"], "license": ed["licence"][1], "thumbnailUrl": url + web_name}
+                       "inLanguage": ed["lang"], "license": ed["licence"][1], "thumbnailUrl": url + web_name,
+                       # Google's image licence fields beyond "license" (owner, 2026-12-05: Search Console listed
+                       # "4 non-critical issues" on the figure). The page itself states the licence and offers
+                       # the download, so it is the page that explains how to use the image.
+                       "creator": {"@type": "Person", "name": SITE["name"]}, "creditText": SITE["name"],
+                       "copyrightNotice": f"© {ed['date'][:4]} {SITE['name']}", "acquireLicensePage": url}
         head = head.replace('<script type="application/ld+json">', f'<meta property="og:image" content="{E(fig_url)}">\n'
                             f'<meta property="og:image:alt" content="{E(fig_title)}">\n<script type="application/ld+json">', 1)
         head = head.rsplit('<script type="application/ld+json">', 1)[0] + \
