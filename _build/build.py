@@ -507,9 +507,8 @@ account without needing administrator rights (or for all users, if you choose th
 Start menu and desktop, and offers SiporaPDF under <em>Open with</em> for the file types it reads. You can uninstall it
 from <em>Installed apps</em> in Windows Settings.</li>
 <li><strong>The portable ZIP</strong>, <code>SiporaPDF-vX.XXX-64-portable.zip</code>. There is nothing to install: unpack
-it to a folder and run <code>SiporaPDF.exe</code>. If that folder contains a <code>SiporaPDF-settings.txt</code> file,
-SiporaPDF keeps its settings there, so the whole folder can be moved or carried on a USB stick; otherwise it keeps them
-in your Windows user profile.</li>
+it to a folder and run <code>SiporaPDF.exe</code>. The ZIP includes a <code>SiporaPDF-settings.txt</code> file, so
+SiporaPDF keeps its settings in that folder, and the whole folder can be moved or carried on a USB stick.</li>
 <li><strong>The source code</strong> of that release, <code>SiporaPDF-vX.XXX-source.zip</code>.</li>
 <li><strong><code>SHA256SUMS.txt</code></strong>, the SHA-256 checksums of these files.</li>
 </ul>
