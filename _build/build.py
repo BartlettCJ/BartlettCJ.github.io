@@ -9,8 +9,8 @@ What it does
   names matter: Google Scholar remembers the PDF address, and a name that changes with every version
   breaks it. Replace the bytes, keep the name.
 - Writes every page: home, the three section pages (AI, Science, Other), the Contact page, one page per
-  paper edition (with the hidden citation_* tags Google Scholar reads), sitemap.xml, robots.txt
-  and 404.html.
+  paper edition (with the hidden citation_* tags Google Scholar reads), one page per software project
+  (SOFTWARE below), sitemap.xml, robots.txt and 404.html.
 
 To add a new work: add it to WORKS below (and its record to datacite_meta.json if it has a DOI),
 run this script, preview, commit. Publishing (git push) is the owner's call: see README.md.
@@ -449,6 +449,107 @@ BOOKS = [
     },
 ]
 
+# Software: each project gets a page of its own and a card on its section page, after the books. The text is written
+# by hand (HTML allowed), as there is no record to take it from. SiporaPDF added 2026-12-12 for its first public
+# release; the downloads are on the project's GitHub Releases page, never hosted here.
+SIPORAPDF_REPO = "https://github.com/BartlettCJ/SiporaPDF"
+SOFTWARE = [
+    {
+        "id": "siporapdf",
+        "section": "other",
+        "kind": "Software",
+        "title": "SiporaPDF",
+        "subtitle": "A free document viewer for Windows, built for reading long documents",
+        "path": "software/siporapdf/",
+        "dateline": "Based on SumatraPDF. For 64-bit Windows.",
+        "teaser": "A free document viewer for Windows, based on SumatraPDF and built for reading long documents: pages "
+                  "are drawn ahead of you, so turning the page is usually instant.",
+        "description": "SiporaPDF is a free document viewer for 64-bit Windows, based on SumatraPDF and built for reading "
+                       "long documents. Download the installer or the portable ZIP.",
+        "actions_html": (
+            f'<a class="button" href="{SIPORAPDF_REPO}/releases/latest" data-goatcounter-click="siporapdf-download" '
+            'data-goatcounter-title="SiporaPDF: download">Download</a> '
+            f'<a class="button secondary" href="{SIPORAPDF_REPO}" data-goatcounter-click="siporapdf-source" '
+            'data-goatcounter-title="SiporaPDF: source code">Source code</a>'
+        ),
+        "side_html": (
+            f'<p class="licence">Licence: <a href="{SIPORAPDF_REPO}/blob/main/COPYING">GPLv3</a></p>\n'
+            '<p class="meta">For 64-bit Windows: an installer or a portable ZIP.</p>\n'
+            f'<p class="meta"><a href="{SIPORAPDF_REPO}/blob/main/CHANGELOG.md">What is new</a> · '
+            f'<a href="{SIPORAPDF_REPO}/issues">Report a problem</a></p>'
+        ),
+        "body_html": f"""
+<p>SiporaPDF opens PDF, EPUB, MOBI, FictionBook, comic book archives, DjVu, XPS, CHM and image files. While you read,
+it draws the pages around you in advance, so turning the page is usually instant, and it keeps track of any pages that
+went past before they were drawn, so that none are missed.</p>
+<p>It is a fork of <a href="https://www.sumatrapdfreader.org/">SumatraPDF</a>, based on the SumatraPDF 3.6.1 release,
+and almost all of it is the work of SumatraPDF's authors. SiporaPDF adds features for long documents and brings its
+libraries up to date. It is free, open source and non-commercial.</p>
+
+<h2>What it adds</h2>
+<ul>
+<li>A page cache with warm-up, and a map on the toolbar that shows which pages are ready.</li>
+<li>Missed-page tracking, so you can go back to pages you scrolled past too quickly.</li>
+<li>A spread overview of the whole document (Ctrl+9), fast scrolling with Shift and the mouse wheel, and a larger
+interface on 4K screens.</li>
+<li>RAR&nbsp;5 comic books, JPEG&nbsp;XL images, Kindle Print Replica books and HEIC photos.</li>
+<li>MuPDF 1.28.7 and updated libraries, with security fixes ported from SumatraPDF's development branch.</li>
+<li>No update checks, crash-report uploads or usage statistics.</li>
+</ul>
+<p>The full list is in the <a href="{SIPORAPDF_REPO}/blob/main/CHANGELOG.md">changelog</a>.</p>
+
+<h2>Which file to download</h2>
+<p>The <a href="{SIPORAPDF_REPO}/releases/latest">latest release</a> on GitHub has these files, where
+<code>vX.XXX</code> is the version:</p>
+<ul>
+<li><strong>The installer</strong>, <code>SiporaPDF-vX.XXX-64-install.exe</code>. It installs SiporaPDF for your Windows
+account without needing administrator rights (or for all users, if you choose that option), adds shortcuts to the
+Start menu and desktop, and offers SiporaPDF under <em>Open with</em> for the file types it reads. You can uninstall it
+from <em>Installed apps</em> in Windows Settings.</li>
+<li><strong>The portable ZIP</strong>, <code>SiporaPDF-vX.XXX-64-portable.zip</code>. There is nothing to install: unpack
+it to a folder and run <code>SiporaPDF.exe</code>. If that folder contains a <code>SiporaPDF-settings.txt</code> file,
+SiporaPDF keeps its settings there, so the whole folder can be moved or carried on a USB stick; otherwise it keeps them
+in your Windows user profile.</li>
+<li><strong>The source code</strong> of that release, <code>SiporaPDF-vX.XXX-source.zip</code>.</li>
+<li><strong><code>SHA256SUMS.txt</code></strong>, the SHA-256 checksums of these files.</li>
+</ul>
+
+<h2>Why Windows may warn you</h2>
+<p>SiporaPDF's installer and program are not signed with a code-signing certificate. Signing needs a certificate from
+a certificate authority or a sponsored signing service, and this small free project does not use one at present.
+Windows SmartScreen is cautious about programs that are unsigned and not yet widely downloaded, so the first time you
+run the installer, or <code>SiporaPDF.exe</code> from the portable ZIP, Windows may show a blue window headed
+<em>Windows protected your PC</em>.</p>
+<p>To continue, choose <em>More info</em>. The window then shows the file name and <em>Unknown publisher</em>; choose
+<em>Run anyway</em>. Your browser may also ask you to confirm that you want to keep the download.</p>
+<p>To check that a download is the genuine file, compare its SHA-256 checksum with the line for that file in
+<code>SHA256SUMS.txt</code>. In PowerShell, in the folder where you saved it:</p>
+<p><code>Get-FileHash .\\SiporaPDF-vX.XXX-64-install.exe</code></p>
+<p>If you would rather not run an unsigned program, you can build SiporaPDF yourself from the source code with Visual
+Studio 2022; the <a href="{SIPORAPDF_REPO}#building-from-source">read-me</a> explains how.</p>
+
+<h2>Beside SumatraPDF</h2>
+<p>SiporaPDF has its own program name, folders, settings and Windows registration, so it can be installed beside an
+official SumatraPDF without changing it. Installing SiporaPDF does not change your default PDF viewer. If you would
+like SiporaPDF to be the default, choose it in Windows Settings, under <em>Apps &gt; Default apps</em>.</p>
+
+<h2>Staying up to date</h2>
+<p>SiporaPDF never checks for updates or contacts the internet on its own. To hear about new versions, watch the
+project's releases on GitHub (<em>Watch &gt; Custom &gt; Releases</em> on the
+<a href="{SIPORAPDF_REPO}">repository page</a>).</p>
+
+<h2>Licence and credits</h2>
+<p>SiporaPDF is free software under the GNU General Public License, version 3. MuPDF, its document engine, is under
+the GNU Affero General Public License, version 3 or later, and the other libraries keep their own licences, listed in
+the repository. The SiporaPDF icon is licensed under
+<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p>SiporaPDF is built on SumatraPDF, by Krzysztof Kowalczyk, Simon Bünzli and many other contributors, and on MuPDF,
+by Artifex Software, together with the libraries and translations credited in the repository. SiporaPDF's changes
+are by Chris Bartlett.</p>
+""",
+    },
+]
+
 # Which Amazon store an "Amazon" button opens, from the time zone the visitor's browser reports (owner, 2026-11-01: "adjust
 # the amazon link to the country people coming to our webpage are from"). No lookup, no cookie, nothing sent anywhere. Every
 # store here lists both paperbacks under the same ASIN (the English one checked on all 14 stores, the Japanese on .com and
@@ -783,16 +884,57 @@ def book_card(book):
 </article>"""
 
 
+def build_software_page(sw):
+    """A software project's page, laid out like a paper page: the text on the left, the buttons on the right."""
+    out_dir = ROOT / sw["path"]
+    out_dir.mkdir(parents=True, exist_ok=True)
+    depth = sw["path"].count("/")
+    url = SITE["url"] + "/" + sw["path"]
+    body = f"""<article class="paper">
+<header class="paper-head">
+<p class="kind">{E(sw['kind'])}</p>
+<h1>{E(sw['title'])}</h1>
+<p class="subtitle">{E(sw['subtitle'])}</p>
+<p class="dateline">{E(sw['dateline'])}</p>
+</header>
+<div class="paper-body">
+<div class="paper-main">
+{sw['body_html']}
+</div>
+<aside class="paper-side">
+<p class="actions">{sw['actions_html']}</p>
+{sw['side_html']}
+</aside>
+</div>
+</article>"""
+    (out_dir / "index.html").write_text(
+        page(f"{sw['title']} | {SITE['name']}", body, depth, description=sw["description"], canonical=url),
+        encoding="utf-8",
+    )
+    return url
+
+
+def software_card(sw, depth=0):
+    return f"""<article class="card">
+<p class="kind">{E(sw['kind'])}</p>
+<h3><a href="{rel(depth)}{sw['path']}">{E(sw['title'])}</a></h3>
+<p>{E(sw['teaser'])}</p>
+</article>"""
+
+
 def build():
     built = []
     for work in WORKS:
         for ed in work["editions"]:
             built.append(build_edition_page(work, ed))
+    for sw in SOFTWARE:
+        built.append(build_software_page(sw))
 
     for sid, label, fname, blurb in SECTIONS:
         cards = [work_card(w) for w in sorted((w for w in WORKS if w["section"] == sid),
                                               key=lambda w: IMPORTANCE.index(w["id"]))]
         cards += [book_card(b) for b in BOOKS if b["section"] == sid]
+        cards += [software_card(s) for s in SOFTWARE if s["section"] == sid]
         extra = f'<p class="lede">{SECTION_EXTRA[sid]}</p>\n' if sid in SECTION_EXTRA else ""
         lede = f'<p class="lede">{E(blurb)}</p>\n' if blurb else ""
         body = (f'<h1>{E(label)}</h1>\n{lede}{extra}'
