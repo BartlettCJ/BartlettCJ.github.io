@@ -465,7 +465,9 @@ SOFTWARE = [
         "kind": "Software",
         "title": "SiporaPDF",
         "subtitle": "A high-performance fork of SumatraPDF",
-        "path": "software/siporapdf/",
+        # A product page at the top level of the site (owner, 2026-12-12): papers are filed under papers/, a named
+        # product gets its own short address.
+        "path": "siporapdf/",
         "teaser": "A free document viewer for Windows, based on SumatraPDF and built for reading long and graphically "
                   "demanding documents: pages are rendered ahead of you, so turning the page is usually instant.",
         "description": "SiporaPDF is a free document viewer for 64-bit Windows, based on SumatraPDF and built for reading "
