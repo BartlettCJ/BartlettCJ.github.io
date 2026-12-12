@@ -543,8 +543,8 @@ the GNU Affero General Public License, version 3 or later, and the other librari
 the repository. The SiporaPDF icon is licensed under
 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 <p>SiporaPDF is built on SumatraPDF, by Krzysztof Kowalczyk, Simon Bünzli and many other contributors, and on MuPDF,
-by Artifex Software, together with the libraries and translations credited in the repository. SiporaPDF's changes
-are by Chris Bartlett.</p>
+by Artifex Software, together with the libraries and translations credited in the repository. SiporaPDF's performance
+and usability enhancements are by <a href="../../index.html">Chris Bartlett</a>.</p>
 """,
     },
 ]
