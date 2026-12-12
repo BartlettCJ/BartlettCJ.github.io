@@ -453,6 +453,11 @@ BOOKS = [
 # by hand (HTML allowed), as there is no record to take it from. SiporaPDF added 2026-12-12 for its first public
 # release; the downloads are on the project's GitHub Releases page, never hosted here.
 SIPORAPDF_REPO = "https://github.com/BartlettCJ/SiporaPDF"
+# The release the Download button fetches. The installer's file name carries the version, so update this with each
+# release; the file must be attached to that release on GitHub.
+SIPORAPDF_VERSION = "v1.031"
+SIPORAPDF_INSTALLER = (f"{SIPORAPDF_REPO}/releases/download/{SIPORAPDF_VERSION}/"
+                       f"SiporaPDF-{SIPORAPDF_VERSION}-64-install.exe")
 SOFTWARE = [
     {
         "id": "siporapdf",
@@ -461,91 +466,39 @@ SOFTWARE = [
         "title": "SiporaPDF",
         "subtitle": "A high-performance fork of SumatraPDF",
         "path": "software/siporapdf/",
-        "dateline": "Based on SumatraPDF. For 64-bit Windows.",
-        "teaser": "A free document viewer for Windows, based on SumatraPDF and built for reading long documents: pages "
-                  "are drawn ahead of you, so turning the page is usually instant.",
+        "teaser": "A free document viewer for Windows, based on SumatraPDF and built for reading long and graphically "
+                  "demanding documents: pages are rendered ahead of you, so turning the page is usually instant.",
         "description": "SiporaPDF is a free document viewer for 64-bit Windows, based on SumatraPDF and built for reading "
-                       "long documents. Download the installer or the portable ZIP.",
-        "actions_html": (
-            f'<a class="button" href="{SIPORAPDF_REPO}/releases/latest" data-goatcounter-click="siporapdf-download" '
-            'data-goatcounter-title="SiporaPDF: download">Download</a> '
-            f'<a class="button secondary" href="{SIPORAPDF_REPO}" data-goatcounter-click="siporapdf-source" '
-            'data-goatcounter-title="SiporaPDF: source code">Source code</a>'
-        ),
-        "side_html": (
-            f'<p class="licence">Licence: <a href="{SIPORAPDF_REPO}/blob/main/COPYING">GPLv3</a></p>\n'
-            '<p class="meta">For 64-bit Windows: an installer or a portable ZIP.</p>\n'
-            f'<p class="meta"><a href="{SIPORAPDF_REPO}/blob/main/CHANGELOG.md">What is new</a> · '
-            f'<a href="{SIPORAPDF_REPO}/issues">Report a problem</a></p>'
-        ),
-        "body_html": f"""
-<p>SiporaPDF opens PDF, EPUB, MOBI, FictionBook, comic book archives, DjVu, XPS, CHM and image files. While you read,
-it draws the pages around you in advance, so turning the page is usually instant, and it keeps track of any pages that
-went past before they were drawn, so that none are missed.</p>
-<p>It is a fork of <a href="https://www.sumatrapdfreader.org/">SumatraPDF</a>, based on the SumatraPDF 3.6.1 release,
-and almost all of it is the work of SumatraPDF's authors. SiporaPDF adds features for long documents and brings its
-libraries up to date. It is free, open source and non-commercial.</p>
-
-<h2>What it adds</h2>
-<ul>
-<li>A page cache with warm-up, and a map on the toolbar that shows which pages are ready.</li>
-<li>Missed-page tracking, so you can go back to pages you scrolled past too quickly.</li>
-<li>A spread overview of the whole document (Ctrl+9), fast scrolling with Shift and the mouse wheel, and a larger
-interface on 4K screens.</li>
-<li>RAR&nbsp;5 comic books, JPEG&nbsp;XL images, Kindle Print Replica books and HEIC photos.</li>
-<li>MuPDF 1.28.7 and updated libraries, with security fixes ported from SumatraPDF's development branch.</li>
-<li>No update checks, crash-report uploads or usage statistics.</li>
-</ul>
-<p>The full list is in the <a href="{SIPORAPDF_REPO}/blob/main/CHANGELOG.md">changelog</a>.</p>
-
-<h2>Which file to download</h2>
-<p>The <a href="{SIPORAPDF_REPO}/releases/latest">latest release</a> on GitHub has these files, where
-<code>vX.XXX</code> is the version:</p>
-<ul>
-<li><strong>The installer</strong>, <code>SiporaPDF-vX.XXX-64-install.exe</code>. It installs SiporaPDF for your Windows
-account without needing administrator rights (or for all users, if you choose that option), adds shortcuts to the
-Start menu and desktop, and offers SiporaPDF under <em>Open with</em> for the file types it reads. You can uninstall it
-from <em>Installed apps</em> in Windows Settings.</li>
-<li><strong>The portable ZIP</strong>, <code>SiporaPDF-vX.XXX-64-portable.zip</code>. There is nothing to install: unpack
-it to a folder and run <code>SiporaPDF.exe</code>. The ZIP includes a <code>SiporaPDF-settings.txt</code> file, so
-SiporaPDF keeps its settings in that folder, and the whole folder can be moved or carried on a USB stick.</li>
-<li><strong>The source code</strong> of that release, <code>SiporaPDF-vX.XXX-source.zip</code>.</li>
-<li><strong><code>SHA256SUMS.txt</code></strong>, the SHA-256 checksums of these files.</li>
-</ul>
-
-<h2>Why Windows may warn you</h2>
-<p>SiporaPDF's installer and program are not signed with a code-signing certificate. Signing needs a certificate from
-a certificate authority or a sponsored signing service, and this small free project does not use one at present.
-Windows SmartScreen is cautious about programs that are unsigned and not yet widely downloaded, so the first time you
-run the installer, or <code>SiporaPDF.exe</code> from the portable ZIP, Windows may show a blue window headed
-<em>Windows protected your PC</em>.</p>
-<p>To continue, choose <em>More info</em>. The window then shows the file name and <em>Unknown publisher</em>; choose
-<em>Run anyway</em>. Your browser may also ask you to confirm that you want to keep the download.</p>
-<p>To check that a download is the genuine file, compare its SHA-256 checksum with the line for that file in
-<code>SHA256SUMS.txt</code>. In PowerShell, in the folder where you saved it:</p>
-<p><code>Get-FileHash .\\SiporaPDF-vX.XXX-64-install.exe</code></p>
-<p>If you would rather not run an unsigned program, you can build SiporaPDF yourself from the source code with Visual
-Studio 2022; the <a href="{SIPORAPDF_REPO}#building-from-source">read-me</a> explains how.</p>
-
-<h2>Beside SumatraPDF</h2>
-<p>SiporaPDF has its own program name, folders, settings and Windows registration, so it can be installed beside an
-official SumatraPDF without changing it. Installing SiporaPDF does not change your default PDF viewer. If you would
-like SiporaPDF to be the default, choose it in Windows Settings, under <em>Apps &gt; Default apps</em>.</p>
-
-<h2>Staying up to date</h2>
-<p>SiporaPDF never checks for updates or contacts the internet on its own. To hear about new versions, watch the
-project's releases on GitHub (<em>Watch &gt; Custom &gt; Releases</em> on the
-<a href="{SIPORAPDF_REPO}">repository page</a>).</p>
-
-<h2>Licence and credits</h2>
-<p>SiporaPDF is free software under the GNU General Public License, version 3. MuPDF, its document engine, is under
-the GNU Affero General Public License, version 3 or later, and the other libraries keep their own licences, listed in
-the repository. The SiporaPDF icon is licensed under
-<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
-<p>SiporaPDF is built on SumatraPDF, by Krzysztof Kowalczyk, Simon Bünzli and many other contributors, and on MuPDF,
-by Artifex Software, together with the libraries and translations credited in the repository. SiporaPDF's performance
-and usability enhancements are by <a href="../../index.html">Chris Bartlett</a>.</p>
+                       "long and graphically demanding documents. Download the installer for Windows.",
+        # Static file in the page's folder (the About banner from the SiporaPDF repository, gfx/).
+        "image": {"file": "siporapdf-banner.png", "width": 1248, "height": 480,
+                  "alt": "SiporaPDF: a high-performance fork of SumatraPDF, with the Sipora flying squirrel"},
+        # The opening paragraphs of the SiporaPDF read-me, in the owner's wording.
+        "body_html": """
+<p>SiporaPDF is a free document viewer for 64-bit Windows. It opens PDF, EPUB, MOBI, FictionBook, comic book archives,
+DjVu, XPS, CHM and image files, and it is built for reading long and graphically demanding documents: pages are
+rendered in advance ahead of you and cached for an extended period afterwards, so turning the page is usually instant,
+and it keeps track of pages that went past before they were drawn.</p>
+<p>SiporaPDF is a fork of <a href="https://www.sumatrapdfreader.org/">SumatraPDF</a>, based on the SumatraPDF 3.6.1
+release and the fixes made since on its 3.6 maintenance branch. SiporaPDF adds key performance enhancements and brings
+its libraries up to date, highlights are: <strong>vastly faster pre-caching of pages, enhanced 4K support, printers'
+spread view, JPEG XL and RAR 5 support, security enhancements, no ads or telemetry.</strong> Forked originally for the
+author's professional requirements, released as a non-commercial project to help anyone else working at speed with
+large and complex publications.</p>
+<p>SiporaPDF is named after the tropical island off the west coast of Sumatra and specifically the Sipora flying
+squirrel which makes its home there clinging on to survival thanks to its speed and agility, as users of this app
+likely do as well.</p>
 """,
+        "actions_html": (
+            f'<a class="button" href="{SIPORAPDF_INSTALLER}" data-goatcounter-click="siporapdf-download" '
+            'data-goatcounter-title="SiporaPDF: download the installer">Download for Windows</a> '
+            f'<a class="button secondary" href="{SIPORAPDF_REPO}" data-goatcounter-click="siporapdf-github" '
+            'data-goatcounter-title="SiporaPDF: GitHub">SiporaPDF on GitHub</a>'
+        ),
+        "note_html": (
+            f'<p class="meta">Version {SIPORAPDF_VERSION[1:]}, for 64-bit Windows. The installer is not code-signed, so '
+            'Windows may warn you the first time you run it: choose <em>More info</em>, then <em>Run anyway</em>.</p>'
+        ),
     },
 ]
 
@@ -884,27 +837,24 @@ def book_card(book):
 
 
 def build_software_page(sw):
-    """A software project's page, laid out like a paper page: the text on the left, the buttons on the right."""
+    """A software project's page, in one column: its banner, a short introduction and the download buttons."""
     out_dir = ROOT / sw["path"]
     out_dir.mkdir(parents=True, exist_ok=True)
     depth = sw["path"].count("/")
     url = SITE["url"] + "/" + sw["path"]
+    img = sw["image"]
     body = f"""<article class="paper">
 <header class="paper-head">
 <p class="kind">{E(sw['kind'])}</p>
 <h1>{E(sw['title'])}</h1>
 <p class="subtitle">{E(sw['subtitle'])}</p>
-<p class="dateline">{E(sw['dateline'])}</p>
 </header>
-<div class="paper-body">
-<div class="paper-main">
+<figure class="paper-figure">
+<img src="{E(img['file'])}" width="{img['width']}" height="{img['height']}" decoding="async" alt="{E(img['alt'])}">
+</figure>
 {sw['body_html']}
-</div>
-<aside class="paper-side">
 <p class="actions">{sw['actions_html']}</p>
-{sw['side_html']}
-</aside>
-</div>
+{sw['note_html']}
 </article>"""
     (out_dir / "index.html").write_text(
         page(f"{sw['title']} | {SITE['name']}", body, depth, description=sw["description"], canonical=url),
