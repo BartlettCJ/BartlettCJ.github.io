@@ -459,7 +459,7 @@ SOFTWARE = [
         "section": "other",
         "kind": "Software",
         "title": "SiporaPDF",
-        "subtitle": "A free document viewer for Windows, built for reading long documents",
+        "subtitle": "A high-performance fork of SumatraPDF",
         "path": "software/siporapdf/",
         "dateline": "Based on SumatraPDF. For 64-bit Windows.",
         "teaser": "A free document viewer for Windows, based on SumatraPDF and built for reading long documents: pages "
