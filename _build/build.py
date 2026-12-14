@@ -30,6 +30,9 @@ ROOT = Path(__file__).resolve().parent.parent  # the site folder (repository roo
 FIGURES = {}
 WEB_FIGURE_WIDTH = 1600  # pixel width of the copy a page shows; the link opens the full-size original
 META = json.loads((Path(__file__).parent / "datacite_meta.json").read_text(encoding="utf-8"))
+# A record's description as Zenodo holds it, with its formatting, for abstracts whose formulas need sub- and
+# superscripts that the plain-text DataCite abstract loses (15 December 2026: The Price of Repair).
+ABSTRACT_HTML = json.loads((Path(__file__).parent / "abstract_html.json").read_text(encoding="utf-8"))
 
 SITE = {
     "name": "Chris Bartlett",
@@ -413,13 +416,64 @@ WORKS = [
             for lang, sub in (("ja", "ja"), ("zh-Hans", "zh-hans"))
         ],
     },
+    # Published on Zenodo by the owner on 15 December 2026 (10.5281/zenodo.25148563 and 10.5281/zenodo.25148860,
+    # version 1.029, with the Lean repositories made public) and added here the same day at his request. The PDFs are
+    # the records' own files (md5 929e6649437f3072e808559e31ffdbe6 and c7cf2ce9505999fb0634b475e3a24f01, checked
+    # against Zenodo).
+    {
+        "id": "delayed-information",
+        "section": "science",
+        "kind": "Working paper",
+        "path": "papers/delayed-information/",
+        "split_title": True,
+        "note_html": 'Arising from ideas in <a href="/papers/occurrence-theory/"><i>Something is happening: '
+                     'Occurrence Theory</i></a>. The Zenodo record also holds the archive: the LaTeX source and figure '
+                     'program, the programs that check the finite examples with their recorded outputs, and a Lean 4 '
+                     'project that proves every numbered result (code under the MIT licence); the Lean proofs are '
+                     'also on <a href="https://github.com/BartlettCJ/delayed-information-lean">GitHub</a>.'
+                     '<br>Its companion is <a href="/papers/the-price-of-repair/"><i>The Price of Repair</i></a>.',
+        "editions": [{
+            "lang": "en", "key": "delayed-information", "dir": "",
+            "pdf_src": Path(r"C:\SiHMath\output\Delayed_Information_v1.029.pdf"),
+            "pdf_name": "delayed-information.pdf",
+            "date": "2026-12-15",
+            "date_line": "Working paper, version 1.029, 15\u00a0December\u00a02026.",
+            "licence": ("CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"),
+            "cite": "Bartlett C. Delayed Information and the Landauer Cost of Erasure: Reversible Clearing, Finite "
+                    "Storage and the Value of Joint Encoding. Version 1.029. Zenodo, 15 December 2026.",
+        }],
+    },
+    {
+        "id": "the-price-of-repair",
+        "section": "science",
+        "kind": "Working paper",
+        "path": "papers/the-price-of-repair/",
+        "split_title": True,
+        "note_html": 'Arising from ideas in <a href="/papers/occurrence-theory/"><i>Something is happening: '
+                     'Occurrence Theory</i></a>. The Zenodo record also holds the archive: the LaTeX source, the '
+                     'program that checks the paper\'s numbers with its recorded output, and a Lean 4 project that '
+                     'proves 18 of its 21 numbered results (code under the MIT licence); the Lean proofs are also on '
+                     '<a href="https://github.com/BartlettCJ/price-of-repair-lean">GitHub</a>.'
+                     '<br>Its companion is <a href="/papers/delayed-information/"><i>Delayed Information and the '
+                     'Landauer Cost of Erasure</i></a>.',
+        "editions": [{
+            "lang": "en", "key": "the-price-of-repair", "dir": "",
+            "pdf_src": Path(r"C:\SiHMath\output\The_Price_of_Repair_v1.029.pdf"),
+            "pdf_name": "the-price-of-repair.pdf",
+            "date": "2026-12-15",
+            "date_line": "Working paper, version 1.029, 15\u00a0December\u00a02026.",
+            "licence": ("CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"),
+            "cite": "Bartlett C. The Price of Repair: Exact Capacity of Reversible Memories under Repeated Faults. "
+                    "Version 1.029. Zenodo, 15 December 2026.",
+        }],
+    },
 ]
 
 # Works in order of importance, which sets the order of cards on the home page and on every section page (owner,
 # 2026-10-19: "My top 4 important works are probably SiH, Prom1, Data in motion, ZWS, Courtly love and then the rest").
 # Courtly Love is a book, listed after the works on its section page. A new work goes in this list, at his say.
 IMPORTANCE = ["occurrence-theory", "prom1", "data-in-motion", "zero-without-stasis", "one-ring", "return-of-the-ring",
-              "the-anchored-ring"]
+              "the-anchored-ring", "delayed-information", "the-price-of-repair"]
 
 # Order of the cards under "Recent work" on the home page (owner, 2026-10-09: PROM1 first; 2026-10-14: the two papers
 # published that day first; 2026-10-19: by importance, as above).
@@ -712,6 +766,8 @@ def build_edition_page(work, ed):
         note = f'<p class="note" lang="en">{note_html}</p>'
     # An abstract's line breaks are its paragraphs (2026-10-14: the occurrence-theory record has five).
     abstract_html = "\n".join(f'<p class="abstract">{E(p)}</p>' for p in m["abstract"].split("\n") if p.strip())
+    if ed["key"] in ABSTRACT_HTML:
+        abstract_html = ABSTRACT_HTML[ed["key"]].replace("<p>", '<p class="abstract">').replace("</p><p", "</p>\n<p")
     figure_html = ""
     if ed.get("figure"):
         fig = ed["figure"]
