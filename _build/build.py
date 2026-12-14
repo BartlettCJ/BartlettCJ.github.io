@@ -64,8 +64,9 @@ INTRO = [
     "consultation.",
 ]
 
-# A short note after the introduction, in smaller muted type (owner, 2026-10-09). Remove when stale.
-HOME_NOTE = "This site is newly constructed as of October 2026, with more coming soon."
+# A short note after the introduction, in smaller muted type (owner, 2026-10-09). Empty = no note. The October 2026
+# "newly constructed ... more coming soon" note was removed on his word (2026-12-14).
+HOME_NOTE = ""
 
 # Contact page text: the owner's own wording, moved here from the home page (2026-10-09).
 CONTACT_TEXT = [
