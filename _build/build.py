@@ -510,7 +510,7 @@ BOOKS = [
 SIPORAPDF_REPO = "https://github.com/BartlettCJ/SiporaPDF"
 # The release the Download button fetches. The installer's file name carries the version, so update this with each
 # release; the file must be attached to that release on GitHub.
-SIPORAPDF_VERSION = "v1.031"
+SIPORAPDF_VERSION = "v1.053"
 SIPORAPDF_INSTALLER = (f"{SIPORAPDF_REPO}/releases/download/{SIPORAPDF_VERSION}/"
                        f"SiporaPDF-{SIPORAPDF_VERSION}-64-install.exe")
 SOFTWARE = [
@@ -532,14 +532,14 @@ SOFTWARE = [
                   "alt": "SiporaPDF: a high-performance fork of SumatraPDF, with the Sipora flying squirrel"},
         # The opening paragraphs of the SiporaPDF read-me, in the owner's wording.
         "body_html": """
-<p>SiporaPDF is a free document viewer for 64-bit Windows. It opens PDF, EPUB, MOBI, FictionBook, comic book archives,
-DjVu, XPS, CHM and image files, and it is built for reading long and graphically demanding documents: pages are
+<p>SiporaPDF is a free document viewer for 64-bit Windows. It opens PDF, EPUB, Kindle (MOBI and AZW3), FictionBook,
+comic book archives, DjVu, XPS, CHM and image files, and it is built for reading long and graphically demanding documents: pages are
 rendered in advance ahead of you and cached for an extended period afterwards, so turning the page is usually instant,
 and it keeps track of pages that went past before they were drawn.</p>
 <p>SiporaPDF is a fork of <a href="https://www.sumatrapdfreader.org/">SumatraPDF</a>, based on the SumatraPDF 3.6.1
 release and the fixes made since on its 3.6 maintenance branch. SiporaPDF adds key performance enhancements and brings
 its libraries up to date, highlights are: <strong>vastly faster pre-caching of pages, enhanced 4K support, printers'
-spread view, JPEG XL and RAR 5 support, security enhancements, no ads or telemetry.</strong> Forked originally for the
+spread view, Kindle KF8, JPEG XL and RAR 5 support, security enhancements, no ads or telemetry.</strong> Forked originally for the
 author's professional requirements, released as a non-commercial project to help anyone else working at speed with
 large and complex publications.</p>
 <p>SiporaPDF is named after the tropical island off the west coast of Sumatra and specifically the Sipora flying
