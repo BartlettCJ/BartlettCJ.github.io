@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>修复的代价 : 反复故障下可逆存储器的精确容量 | Chris Bartlett</title>
-<meta name="description" content="故障可以翻转存储器中的一个比特而不破坏其中保存的消息。当故障一轮又一轮地发生,甚至在修复过程中也会发生时,存储器能保留多少信息?本文研究一种存储器,其修复由可逆步骤(每一步都能撤销)组成,并在每轮结束时清零固定数量的比特。可逆步骤从不合并两个状态,因此修复可以移动故障的可能结果,却不能减少它们的数目;只有清零比特才能做到这一点。Landauer原理将擦除必须释放的热量与其去除的信息联系起来,而清零一个比特至多去除一比特信息,所以本文用每轮清零的比特数衡量修复的代价。要无限期保持哪怕两条消息的区分,存储器每轮必须清零比其须承受的翻转次数更多的比特。当满足这一条件时,本文求得精确的极限存储码率;无">
+<meta name="description" content="故障可以翻转存储器中的一个比特而不破坏其中保存的消息。当故障一轮又一轮地发生，甚至在修复过程中也会发生时，存储器能保留多少信息？本文研究一种存储器，其修复由可逆步骤（每一步都能撤销）组成，并在每轮结束时清零固定数量的比特。可逆步骤从不合并两个状态，因此修复可以移动故障的可能结果，却不能减少它们的数目；只有清零比特才能做到这一点。Landauer原理将擦除必须释放的热量与其去除的信息联系起来，而清零一个比特至多去除一比特信息，所以本文用每轮清零的比特数衡量修复的代价。要无限期保持哪怕两条消息的区分，存储器每轮必须清零比其须承受的翻转次数更多的比特。当满足这一条件时，本文求得精确的极限存储码率；无">
 <link rel="canonical" href="https://bartlettcj.github.io/papers/the-price-of-repair/zh-hans/">
 <link rel="stylesheet" href="../../../css/site.css">
 <meta name="citation_title" content="修复的代价 : 反复故障下可逆存储器的精确容量">
@@ -52,7 +52,7 @@
 <p class="abstract">一次扰动和两个标志下的容量是5/3 − log<sub>2</sub> 3，即每条线路约0.0817比特；两次扰动和三个标志下约为0.00557。在一次扰动和两个标志的条件下，另一个独立的两遍电路可在32条线路上无限期保持两条消息的区分，且满足其装填与分离条件的任何电路都至少需要32条线路。</p>
 <p class="abstract">本文21个编号结果中的18个的证明（按原陈述或等价形式）已在Lean 4证明助手中根据门、扰动、标志和读出的形式化模型进行检验。这些结果包括带有固定读出器的容量定理，Lean还检验了上述两个精确码率和32条线路电路。其余三个，即大扰动次数预算的结果、两遍电路的宽度下界以及门数界，仅在正文中证明。Lean证明与本文一起归档。</p>
 <h2 lang="en">How to cite</h2>
-<p class="cite">Bartlett C. 修复的代价 : 反复故障下可逆存储器的精确容量. Version 1.029. Zenodo, 15 December 2026. <a href="https://doi.org/10.5281/zenodo.25209109">https://doi.org/10.5281/zenodo.25209109</a></p>
+<p class="cite">Bartlett C. 修复的代价：反复故障下可逆存储器的精确容量. Version 1.029. Zenodo, 15 December 2026. <a href="https://doi.org/10.5281/zenodo.25209109">https://doi.org/10.5281/zenodo.25209109</a></p>
 </div>
 <aside class="paper-side" lang="en">
 <p class="actions"><a class="button secondary" href="https://doi.org/10.5281/zenodo.25209109" data-goatcounter-click="zenodo-the-price-of-repair-zh-Hans" data-goatcounter-title="Zenodo: 修复的代价 : 反复故障下可逆存储器的精确容量 (zh-Hans)">Zenodo</a> <a class="button" href="the-price-of-repair-zh-hans.pdf" data-goatcounter-click="pdf-the-price-of-repair-zh-Hans" data-goatcounter-title="PDF: 修复的代价 : 反复故障下可逆存储器的精确容量 (zh-Hans)">Read the PDF</a></p>

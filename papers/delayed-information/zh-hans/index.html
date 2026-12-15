@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>延迟信息与擦除的Landauer代价 : 可逆清空、有限存储与联合编码的价值 | Chris Bartlett</title>
-<meta name="description" content="计算机有时可以通过等待而以更低的代价清空存储器。如果一个存储比特等概率地取0或1,且其副本将在稍后到达,即便副本带噪,机器也可以通过一个能够逆向执行的步骤将二者结合,只保留表示二者是否不同的标志。根据Landauer原理,丢弃信息具有以热量计的最低代价,而这样的步骤没有这一最低代价,因此当副本通常正确时,在同一价格下,清空标志所需代价低于清空它所替代的比特的代价。本文探讨何时这一节省值得付出等待期间占用的存储器,以及何时将多份数据存储在一起有利。 在模型中,数据以相互独立的作业在预定日期到达。每个作业的观测,即依赖于其数据的信号,仅在稍后的一个日期可读取。机器是确定性的,其状态必须满足每个日期">
+<meta name="description" content="计算机有时可以通过等待而以更低的代价清空存储器。如果一个存储比特等概率地取0或1，且其副本将在稍后到达，即便副本带噪，机器也可以通过一个能够逆向执行的步骤将二者结合，只保留表示二者是否不同的标志。根据Landauer原理，丢弃信息具有以热量计的最低代价，而这样的步骤没有这一最低代价，因此当副本通常正确时，在同一价格下，清空标志所需代价低于清空它所替代的比特的代价。本文探讨何时这一节省值得付出等待期间占用的存储器，以及何时将多份数据存储在一起有利。 在模型中，数据以相互独立的作业在预定日期到达。每个作业的观测，即依赖于其数据的信号，仅在稍后的一个日期可读取。机器是确定性的，其状态必须满足每个日期">
 <link rel="canonical" href="https://bartlettcj.github.io/papers/delayed-information/zh-hans/">
 <link rel="stylesheet" href="../../../css/site.css">
 <meta name="citation_title" content="延迟信息与擦除的Landauer代价 : 可逆清空、有限存储与联合编码的价值">
@@ -53,7 +53,7 @@
 <p class="abstract">当一次观测同时涉及多份数据时，例如一个表示两个比特是否不同的比特，将它们存储在一起可以节省与数据量成比例的代价。在一个双事件实验中，机器在存储预算内存储多个独立输入，并在其联合观测到达时清空存储器；两个事件的复位价格均为一，在预算内保留信息不收费。当观测由输入无噪声地计算得出时，联合存储恰好在每个样本的存储量严格介于两个阈值之间时产生线性阶节省：下阈值为也能由观测读取的各输入部分的总熵，上阈值为足以计算观测的最粗输入标签的总熵。本文还求出每个阈值处节省的阶。在具有日期和价格的日程上，对于无噪声地计算出的观测，在复位价格为正的条件下，本文精确确定何时将每个作业的输入分开保留直至其观测在一阶上不产生额外代价，并给出单位规模额外代价一阶值的两个界。</p>
 <p class="abstract">每个编号结果及这两个界也都在Lean 4证明助手中得到了证明，形式证明收录于档案中。</p>
 <h2 lang="en">How to cite</h2>
-<p class="cite">Bartlett C. 延迟信息与擦除的Landauer代价 : 可逆清空、有限存储与联合编码的价值. Version 1.029. Zenodo, 15 December 2026. <a href="https://doi.org/10.5281/zenodo.25208937">https://doi.org/10.5281/zenodo.25208937</a></p>
+<p class="cite">Bartlett C. 延迟信息与擦除的Landauer代价：可逆清空、有限存储与联合编码的价值. Version 1.029. Zenodo, 15 December 2026. <a href="https://doi.org/10.5281/zenodo.25208937">https://doi.org/10.5281/zenodo.25208937</a></p>
 </div>
 <aside class="paper-side" lang="en">
 <p class="actions"><a class="button secondary" href="https://doi.org/10.5281/zenodo.25208937" data-goatcounter-click="zenodo-delayed-information-zh-Hans" data-goatcounter-title="Zenodo: 延迟信息与擦除的Landauer代价 : 可逆清空、有限存储与联合编码的价值 (zh-Hans)">Zenodo</a> <a class="button" href="delayed-information-zh-hans.pdf" data-goatcounter-click="pdf-delayed-information-zh-Hans" data-goatcounter-title="PDF: 延迟信息与擦除的Landauer代价 : 可逆清空、有限存储与联合编码的价值 (zh-Hans)">Read the PDF</a></p>

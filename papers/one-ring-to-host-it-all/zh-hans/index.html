@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>一圈承载一切 : 有限函数轨迹的固定容量圆周实现 | Chris Bartlett</title>
-<meta name="description" content="一个沿单个循环重复的有限系统,能否在规定的持续时间内再现另一个确定性系统的行为,即使可见行为显得不可逆? 我们将其表述为循环序列问题。每个可见状态具有规定的底层出现次数,其中至少规定数量必须是轨迹的开端,这些轨迹在给定持续时间内正确遵循可见规则。这些轨迹可以重叠,但每个底层状态必须属于同一个循环。 我们确立此类实现的充分必要条件,并给出基于紧凑整数证书的构造方法。随后证明,对于n个可见状态,至多进行n次最小费用流计算,即可在关于输入二进制规模的多项式时间内判定存在性,而无需展开可能极其庞大的底层循环。 结果为重现的可逆宿主内部、有限持续时间的有效动力学提供精确的资源可行性判据。它确立规定条件下">
+<meta name="description" content="一个沿单个循环重复的有限系统，能否在规定的持续时间内再现另一个确定性系统的行为，即使可见行为显得不可逆？ 我们将其表述为循环序列问题。每个可见状态具有规定的底层出现次数，其中至少规定数量必须是轨迹的开端，这些轨迹在给定持续时间内正确遵循可见规则。这些轨迹可以重叠，但每个底层状态必须属于同一个循环。 我们确立此类实现的充分必要条件，并给出基于紧凑整数证书的构造方法。随后证明，对于n个可见状态，至多进行n次最小费用流计算，即可在关于输入二进制规模的多项式时间内判定存在性，而无需展开可能极其庞大的底层循环。 结果为重现的可逆宿主内部、有限持续时间的有效动力学提供精确的资源可行性判据。它确立规定条件下">
 <link rel="canonical" href="https://bartlettcj.github.io/papers/one-ring-to-host-it-all/zh-hans/">
 <link rel="stylesheet" href="../../../css/site.css">
 <meta name="citation_title" content="一圈承载一切 : 有限函数轨迹的固定容量圆周实现">
@@ -48,12 +48,12 @@
 <div class="paper-main">
 <p class="note" lang="en">Motivated by <a href="/papers/occurrence-theory/zh-hans/"><i>Something is happening: Occurrence Theory</i></a>. The Zenodo record also holds the archive: the LaTeX source and figures, and the verification code (MIT licence).<br>Its companions are <a href="/papers/return-of-the-ring/zh-hans/"><i>Return of the Ring</i></a> and <a href="/papers/the-anchored-ring/zh-hans/"><i>The Anchored Ring</i></a>.</p>
 <h2 lang="en">Abstract</h2>
-<p class="abstract">一个沿单个循环重复的有限系统,能否在规定的持续时间内再现另一个确定性系统的行为,即使可见行为显得不可逆?</p>
-<p class="abstract">我们将其表述为循环序列问题。每个可见状态具有规定的底层出现次数,其中至少规定数量必须是轨迹的开端,这些轨迹在给定持续时间内正确遵循可见规则。这些轨迹可以重叠,但每个底层状态必须属于同一个循环。</p>
-<p class="abstract">我们确立此类实现的充分必要条件,并给出基于紧凑整数证书的构造方法。随后证明,对于n个可见状态,至多进行n次最小费用流计算,即可在关于输入二进制规模的多项式时间内判定存在性,而无需展开可能极其庞大的底层循环。</p>
-<p class="abstract">结果为重现的可逆宿主内部、有限持续时间的有效动力学提供精确的资源可行性判据。它确立规定条件下的数学可行性,而不假定所需结构会自然产生。</p>
+<p class="abstract">一个沿单个循环重复的有限系统，能否在规定的持续时间内再现另一个确定性系统的行为，即使可见行为显得不可逆？</p>
+<p class="abstract">我们将其表述为循环序列问题。每个可见状态具有规定的底层出现次数，其中至少规定数量必须是轨迹的开端，这些轨迹在给定持续时间内正确遵循可见规则。这些轨迹可以重叠，但每个底层状态必须属于同一个循环。</p>
+<p class="abstract">我们确立此类实现的充分必要条件，并给出基于紧凑整数证书的构造方法。随后证明，对于n个可见状态，至多进行n次最小费用流计算，即可在关于输入二进制规模的多项式时间内判定存在性，而无需展开可能极其庞大的底层循环。</p>
+<p class="abstract">结果为重现的可逆宿主内部、有限持续时间的有效动力学提供精确的资源可行性判据。它确立规定条件下的数学可行性，而不假定所需结构会自然产生。</p>
 <h2 lang="en">How to cite</h2>
-<p class="cite">Bartlett C. 一圈承载一切 : 有限函数轨迹的固定容量圆周实现. Version 1.32. Zenodo, 2 November 2026. <a href="https://doi.org/10.5281/zenodo.23876142">https://doi.org/10.5281/zenodo.23876142</a></p>
+<p class="cite">Bartlett C. 一圈承载一切：有限函数轨迹的固定容量圆周实现. Version 1.32. Zenodo, 2 November 2026. <a href="https://doi.org/10.5281/zenodo.23876142">https://doi.org/10.5281/zenodo.23876142</a></p>
 </div>
 <aside class="paper-side" lang="en">
 <p class="actions"><a class="button secondary" href="https://doi.org/10.5281/zenodo.23876142" data-goatcounter-click="zenodo-one-ring-zh-Hans" data-goatcounter-title="Zenodo: 一圈承载一切 : 有限函数轨迹的固定容量圆周实现 (zh-Hans)">Zenodo</a> <a class="button" href="one-ring-to-host-it-all-zh-hans.pdf" data-goatcounter-click="pdf-one-ring-zh-Hans" data-goatcounter-title="PDF: 一圈承载一切 : 有限函数轨迹的固定容量圆周实现 (zh-Hans)">Read the PDF</a></p>
