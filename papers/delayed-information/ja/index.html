@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>遅れて得られる情報とLandauerの消去費用 : 可逆な消去、有限の記憶容量、そして共同符号化の価値 | Chris Bartlett</title>
+<meta name="description" content="コンピュータは、待つことでメモリをより安価に消去できる場合がある。記憶されたビットが0と1を等確率で取り、そのコピーが後から到着するなら、たとえコピーに雑音があっても、機械は両者を逆向きにも実行できる操作で組み合わせ、両者が異なるかどうかを示すフラグだけを残せる。Landauerの原理によれば、情報を捨てる際には熱としての最小費用が生じるが、そのような操作には最小費用がない。したがって、コピーが通常は正しいなら、同じ価格のもとでフラグの消去費用は、それが置き換えるビットの消去費用より小さい。本論文は、この節約が待機中に使用するメモリに見合うのはいつか、また、複数のデータを一緒に記憶することがい">
+<link rel="canonical" href="https://bartlettcj.github.io/papers/delayed-information/ja/">
+<link rel="stylesheet" href="../../../css/site.css">
+<meta name="citation_title" content="遅れて得られる情報とLandauerの消去費用 : 可逆な消去、有限の記憶容量、そして共同符号化の価値">
+<meta name="citation_author" content="Bartlett, Chris">
+<meta name="citation_publication_date" content="2026/12/15">
+<meta name="citation_pdf_url" content="https://bartlettcj.github.io/papers/delayed-information/ja/delayed-information-ja.pdf">
+<meta name="citation_abstract_html_url" content="https://bartlettcj.github.io/papers/delayed-information/ja/">
+<meta name="citation_doi" content="10.5281/zenodo.25208896">
+<meta name="citation_language" content="ja">
+<meta name="citation_keywords" content="Landauerの原理">
+<meta name="citation_keywords" content="可逆計算">
+<meta name="citation_keywords" content="情報消去">
+<meta name="citation_keywords" content="条件付きエントロピー">
+<meta name="citation_keywords" content="遅れて得られる補助情報">
+<meta name="citation_keywords" content="有限の記憶容量">
+<meta name="citation_keywords" content="共同符号化">
+<meta name="citation_keywords" content="分散情報ボトルネック">
+<link rel="alternate" hreflang="en" href="https://bartlettcj.github.io/papers/delayed-information/">
+<link rel="alternate" hreflang="ja" href="https://bartlettcj.github.io/papers/delayed-information/ja/">
+<link rel="alternate" hreflang="zh-Hans" href="https://bartlettcj.github.io/papers/delayed-information/zh-hans/">
+<link rel="alternate" hreflang="x-default" href="https://bartlettcj.github.io/papers/delayed-information/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "name": "遅れて得られる情報とLandauerの消去費用 : 可逆な消去、有限の記憶容量、そして共同符号化の価値", "headline": "遅れて得られる情報とLandauerの消去費用 : 可逆な消去、有限の記憶容量、そして共同符号化の価値", "inLanguage": "ja", "datePublished": "2026-12-15", "author": {"@type": "Person", "name": "Chris Bartlett", "sameAs": ["https://orcid.org/0009-0001-3323-0131", "https://substack.com/@asihopeium", "https://x.com/BartlettChrisJ", "https://www.linkedin.com/in/bartlettchris/", "https://github.com/BartlettCJ"]}, "identifier": "https://doi.org/10.5281/zenodo.25208896", "sameAs": "https://doi.org/10.5281/zenodo.25208896", "url": "https://bartlettcj.github.io/papers/delayed-information/ja/", "encoding": {"@type": "MediaObject", "contentUrl": "https://bartlettcj.github.io/papers/delayed-information/ja/delayed-information-ja.pdf", "encodingFormat": "application/pdf"}, "license": "https://creativecommons.org/licenses/by/4.0/", "translationOfWork": {"@type": "ScholarlyArticle", "url": "https://bartlettcj.github.io/papers/delayed-information/"}}</script>
+</head>
+<body>
+<a class="skip" href="#main" lang="en">Skip to content</a>
+<header class="site" lang="en">
+  <a class="brand" href="../../../index.html">Chris Bartlett</a>
+  <nav aria-label="Sections"><a href="../../../index.html">Home</a><a href="../../../ai.html">AI</a><a href="../../../science.html">Science</a><a href="../../../other.html">Other</a><a href="../../../contact.html">Contact</a></nav>
+</header>
+<main id="main">
+<article class="paper">
+<header class="paper-head">
+<p class="kind" lang="en">Working paper</p>
+<h1>遅れて得られる情報とLandauerの消去費用</h1>
+<p class="subtitle">可逆な消去、有限の記憶容量、そして共同符号化の価値</p>
+<p class="engtitle" lang="en">English title: Delayed Information and the Landauer Cost of Erasure: Reversible Clearing, Finite Storage and the Value of Joint Encoding</p>
+<p class="byline" lang="en">Chris Bartlett · <a href="https://orcid.org/0009-0001-3323-0131">ORCID 0009-0001-3323-0131</a></p>
+<p class="dateline" lang="en">Working paper, version 1.029. Translation published 15 December 2026.</p>
+</header>
+<div class="paper-body">
+<div class="paper-main">
+<p class="note" lang="en">Arising from ideas in <a href="/papers/occurrence-theory/ja/"><i>Something is happening: Occurrence Theory</i></a>. The Zenodo record also holds the archive: the LaTeX source and figure program, the programs that check the finite examples with their recorded outputs, and a Lean 4 project that proves every numbered result (code under the MIT licence); the Lean proofs are also on <a href="https://github.com/BartlettCJ/delayed-information-lean">GitHub</a>.<br>Its companion is <a href="/papers/the-price-of-repair/ja/"><i>The Price of Repair</i></a>.</p>
+<h2 lang="en">Abstract</h2>
+<p class="abstract">コンピュータは、待つことでメモリをより安価に消去できる場合がある。記憶されたビットが0と1を等確率で取り、そのコピーが後から到着するなら、たとえコピーに雑音があっても、機械は両者を逆向きにも実行できる操作で組み合わせ、両者が異なるかどうかを示すフラグだけを残せる。Landauerの原理によれば、情報を捨てる際には熱としての最小費用が生じるが、そのような操作には最小費用がない。したがって、コピーが通常は正しいなら、同じ価格のもとでフラグの消去費用は、それが置き換えるビットの消去費用より小さい。本論文は、この節約が待機中に使用するメモリに見合うのはいつか、また、複数のデータを一緒に記憶することがいつ有利になるかを問う。</p>
+<p class="abstract">モデルでは、データは定められた日時に独立した<em>ジョブ</em>として到着し、各ジョブのデータに依存する信号である<em>観測値</em>は、その後の一つの日時だけに読み取れる。機械は決定論的であり、その状態は各日時の厳密なメモリ上限に収まらなければならない。捨てる各ビットについて、日時ごとに変わりうる<em>リセット価格</em>でエントロピーに応じた費用が課される。日時の間に情報を保持することにも費用が課されうる。各ジョブが固有の観測値をもつ場合、データとメモリがともに増大するとき、日時と価格に関する凸最適化問題が最小費用の主要項を与える。ジョブを分離して保持する機械は、その値に平方根のオーダーの誤差以内で到達でき、そのオーダーは、ジョブを一緒に記憶する機械でも改善できない。</p>
+<p class="abstract">二つのビットが異なるかどうかを示すビットのように、一つの観測値が複数のデータに同時に関わる場合、それらを一緒に記憶することによってデータ量に比例する節約が得られうる。二つのイベントからなる実験では、機械は複数の独立した入力をメモリ容量の制限内に記憶し、それらの共同観測値が到着したときにメモリを消去する。両イベントのリセット価格は1であり、制限内で情報を保持することには費用がかからない。観測値が入力から雑音なしに計算されるとき、共同記憶が線形のオーダーで節約をもたらすのは、標本当たりのメモリが二つの閾値の間に厳密にある場合に限る。それらは、観測値からも読み取れる入力の部分のエントロピーの総和と、観測値を計算できる最も粗い入力ラベルのエントロピーの総和である。本論文は各閾値における節約量のオーダーも求める。日時と価格を定めた日程において、雑音なしに計算される観測値と正のリセット価格のもとで、各ジョブの観測まではその入力を個別に保持しても主要項で追加費用が生じないのは厳密にいつかを求め、スケールの単位当たりの追加費用の主要項について二つの界を与える。</p>
+<p class="abstract">番号付きの結果はすべて、またその二つの界も、証明支援系Lean 4で証明されており、形式証明はアーカイブに収められている。</p>
+<h2 lang="en">How to cite</h2>
+<p class="cite">Bartlett C. 遅れて得られる情報とLandauerの消去費用 : 可逆な消去、有限の記憶容量、そして共同符号化の価値. Version 1.029. Zenodo, 15 December 2026. <a href="https://doi.org/10.5281/zenodo.25208896">https://doi.org/10.5281/zenodo.25208896</a></p>
+</div>
+<aside class="paper-side" lang="en">
+<p class="actions"><a class="button secondary" href="https://doi.org/10.5281/zenodo.25208896" data-goatcounter-click="zenodo-delayed-information-ja" data-goatcounter-title="Zenodo: 遅れて得られる情報とLandauerの消去費用 : 可逆な消去、有限の記憶容量、そして共同符号化の価値 (ja)">Zenodo</a> <a class="button" href="delayed-information-ja.pdf" data-goatcounter-click="pdf-delayed-information-ja" data-goatcounter-title="PDF: 遅れて得られる情報とLandauerの消去費用 : 可逆な消去、有限の記憶容量、そして共同符号化の価値 (ja)">Read the PDF</a></p>
+<p class="licence">Licence: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+<section class="editions" lang="en"><h2>Read in</h2><ul class="langs"><li><a href="../../../papers/delayed-information/" lang="en">English</a></li><li aria-current="page"><a href="../../../papers/delayed-information/ja/" lang="ja">日本語</a></li><li><a href="../../../papers/delayed-information/zh-hans/" lang="zh-Hans">简体中文</a></li></ul></section>
+</aside>
+</div>
+</article>
+</main>
+<footer class="site" lang="en">
+  <p><a href="https://orcid.org/0009-0001-3323-0131" rel="me">ORCID</a> · <a href="https://substack.com/@asihopeium" rel="me">Substack</a> · <a href="https://x.com/BartlettChrisJ" rel="me">X</a> · <a href="https://www.linkedin.com/in/bartlettchris/" rel="me">LinkedIn</a> · <a href="https://github.com/BartlettCJ" rel="me">GitHub</a></p>
+</footer>
+<script data-goatcounter="https://lczfxkzcq3qcjifb.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -441,7 +441,22 @@ WORKS = [
             "licence": ("CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"),
             "cite": "Bartlett C. Delayed Information and the Landauer Cost of Erasure: Reversible Clearing, Finite "
                     "Storage and the Value of Joint Encoding. Version 1.029. Zenodo, 15 December 2026.",
-        }],
+        }] + [
+            # The Japanese and Simplified Chinese translations, each its own record (10.5281/zenodo.25208896 and
+            # 10.5281/zenodo.25208937), published by the owner on 15 December 2026 and added here the same day at his
+            # request. Each record also holds the English archive, unchanged. The PDFs are the records' own files
+            # (md5 d4d961586de9f80e0adaf241b4598cfe and fac88942e5c62f20018945f60dbcad75, checked against Zenodo).
+            {
+                "lang": lang, "key": "delayed-information-" + sub, "dir": sub,
+                "pdf_src": Path(r"C:\SiHMath\output") / f"Delayed_Information_v1.029_{lang}.pdf",
+                "pdf_name": "delayed-information-" + sub + ".pdf",
+                "date": "2026-12-15",
+                "date_line": "Working paper, version 1.029. Translation published 15\u00a0December\u00a02026.",
+                "licence": ("CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"),
+                "cite": None, "version": "1.029", "cite_date": "15 December 2026",
+            }
+            for lang, sub in (("ja", "ja"), ("zh-Hans", "zh-hans"))
+        ],
     },
     {
         "id": "the-price-of-repair",
@@ -465,7 +480,22 @@ WORKS = [
             "licence": ("CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"),
             "cite": "Bartlett C. The Price of Repair: Exact Capacity of Reversible Memories under Repeated Faults. "
                     "Version 1.029. Zenodo, 15 December 2026.",
-        }],
+        }] + [
+            # The Japanese and Simplified Chinese translations, each its own record (10.5281/zenodo.25209015 and
+            # 10.5281/zenodo.25209109), published by the owner on 15 December 2026 and added here the same day at his
+            # request. Each record also holds the English archive, unchanged. The PDFs are the records' own files
+            # (md5 3755ae3f72a089e3a31d023b4d129d5a and 11fdb04908a775c3c4117891ebd5f098, checked against Zenodo).
+            {
+                "lang": lang, "key": "the-price-of-repair-" + sub, "dir": sub,
+                "pdf_src": Path(r"C:\SiHMath\output") / f"The_Price_of_Repair_v1.029_{lang}.pdf",
+                "pdf_name": "the-price-of-repair-" + sub + ".pdf",
+                "date": "2026-12-15",
+                "date_line": "Working paper, version 1.029. Translation published 15\u00a0December\u00a02026.",
+                "licence": ("CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"),
+                "cite": None, "version": "1.029", "cite_date": "15 December 2026",
+            }
+            for lang, sub in (("ja", "ja"), ("zh-Hans", "zh-hans"))
+        ],
     },
 ]
 
