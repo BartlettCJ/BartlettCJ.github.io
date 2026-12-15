@@ -33,9 +33,11 @@ META = json.loads((Path(__file__).parent / "datacite_meta.json").read_text(encod
 # A record's description as Zenodo holds it, with its formatting, for abstracts whose formulas need sub- and
 # superscripts that the plain-text DataCite abstract loses (15 December 2026: The Price of Repair).
 ABSTRACT_HTML = json.loads((Path(__file__).parent / "abstract_html.json").read_text(encoding="utf-8"))
-# The Chinese abstracts in plain text with their own full-width punctuation, which Zenodo's records hold as ASCII
+# The Chinese abstracts, and the Japanese ones that need it (Occurrence Theory and PROM1), in plain text with their
+# own full-width punctuation, which Zenodo's records hold as ASCII
 # (owner, 2026-12-15: "fix the chinese on my websites"). Used for the page and the search description in place of
-# the record's abstract; the wording is the same. A new Chinese edition gets an entry here.
+# the record's abstract; the wording is the same. A new Chinese edition gets an entry here,
+# and a new Japanese one if its record's abstract differs from the text sent.
 ABSTRACT_TEXT = json.loads((Path(__file__).parent / "abstract_text.json").read_text(encoding="utf-8"))
 
 SITE = {
@@ -717,7 +719,7 @@ def edition_cite(work, ed, m):
     if m["subtitle"]:
         sep = "：" if ed["lang"] in ("ja", "zh-Hans", "zh-Hant") else ": "
         title = f"{title}{sep}{m['subtitle'][0].lower() + m['subtitle'][1:] if ed['lang'] == 'en' else m['subtitle']}"
-    if ed["lang"] in ("zh-Hans", "zh-Hant"):
+    if ed["lang"] in ("ja", "zh-Hans", "zh-Hant"):
         # Zenodo stores the full-width colon as " : "; show it full-width again, as shown_titles does (2026-12-15).
         title = title.replace(" : ", "：")
     # PROM1's editions give no version or date of their own; later works do (2026-10-15).
