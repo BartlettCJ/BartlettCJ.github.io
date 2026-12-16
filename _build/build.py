@@ -120,6 +120,7 @@ LANG_NAMES = {
     "en": "English", "ja": "日本語", "zh-Hans": "简体中文", "zh-Hant": "繁體中文", "ko": "한국어",
     "es": "Español", "ru": "Русский", "it": "Italiano", "pt-BR": "Português (Brasil)",
     "pt-PT": "Português (Portugal)", "fr": "Français", "de": "Deutsch", "ca": "Català",
+    "pt": "Português", "pl": "Polski",
 }
 
 PROM1_SRC = Path(r"C:\PROM1\manuscript\2026-09-18-v0.6\publication\zenodo")
@@ -165,6 +166,15 @@ WORKS = [
         "path": "papers/prom1/",
         "note": "The Zenodo record also holds an accessible HTML edition, a spoken-text version, a "
                 "description of the figure and an audiobook.",
+        # A note says what the page's own record holds, and the translations' records do not all hold what the English
+        # one does: "note_swaps" replaces that sentence on the languages listed. Checked against the file lists on
+        # Zenodo, 2026-12-16. A new translation needs an entry here unless its record holds everything the English
+        # sentence names. Only the English, Japanese and Chinese PROM1 records have an audiobook.
+        "note_swaps": {
+            ("ko", "es", "ru", "it", "pt-BR", "pt-PT", "fr"): (
+                "a spoken-text version, a description of the figure and an audiobook.",
+                "a spoken-text version and a description of the figure."),
+        },
         "editions": [
             {
                 "lang": lang, "key": key, "dir": sub, "pdf_src": src,
@@ -263,6 +273,12 @@ WORKS = [
         "note_html": 'The computational companion to <a href="/papers/occurrence-theory/"><i>Something is happening: Occurrence '
                      'Theory</i></a>. The Zenodo record also holds the supplement and the code; the code is also on '
                      '<a href="https://github.com/BartlettCJ/zws-reversible-coarsening">GitHub</a>.',
+        "note_swaps": {
+            ("ja", "zh-Hans"): (
+                "The Zenodo record also holds the supplement and the code; the code is also on ",
+                'The Zenodo record also holds the supplement; the code is in the '
+                '<a href="{english_doi}">English edition\'s record</a> and on '),
+        },
         "editions": [{
             "lang": "en", "key": "zws", "dir": "",
             "pdf_src": Path(r"C:\MathUniPapers\repo\published\Zero_Without_Stasis_companion_v1.49_manuscript_published_2026-10-13.pdf"),
@@ -313,6 +329,11 @@ WORKS = [
                      'and the verification code (MIT licence).'
                      '<br>Its companions are <a href="/papers/return-of-the-ring/"><i>Return of the Ring</i></a> '
                      'and <a href="/papers/the-anchored-ring/"><i>The Anchored Ring</i></a>.',
+        "note_swaps": {
+            ("ja", "zh-Hans"): (
+                "The Zenodo record also holds the archive: ",
+                'The <a href="{english_doi}">English edition\'s Zenodo record</a> holds the archive: '),
+        },
         "editions": [{
             "lang": "en", "key": "one-ring", "dir": "",
             "pdf_src": Path(r"C:\SiHMath\output\One_Ring_to_Host_It_All_v1.32.pdf"),
@@ -355,6 +376,11 @@ WORKS = [
                      'the Lean proof is also on <a href="https://github.com/BartlettCJ/return-of-the-ring-lean">GitHub</a>.'
                      '<br>The third paper of the series is '
                      '<a href="/papers/the-anchored-ring/"><i>The Anchored Ring</i></a>.',
+        "note_swaps": {
+            ("ja", "zh-Hans"): (
+                "The Zenodo record also holds the archive: ",
+                'The <a href="{english_doi}">English edition\'s Zenodo record</a> holds the archive: '),
+        },
         "editions": [{
             "lang": "en", "key": "return-of-the-ring", "dir": "",
             "pdf_src": Path(r"C:\SiHMath\output\Return_of_the_Ring_v1.01.pdf"),
@@ -528,7 +554,9 @@ BOOKS = [
             "edited by C.J. Bartlett, with all 185 of Paris's notes and, in the paperback, the original "
             "French on facing pages."
         ),
-        # Paperbacks only (owner, 2026-10-09). Each checked on Amazon.com that day by its ISBN.
+        # Paperbacks only (owner, 2026-10-09). The first six were checked on Amazon.com that day by ISBN. The last three
+        # were added 2026-12-16 at his request, with titles and ISBNs from C:\Courtly Love\translations (AMAZON_IDS.md
+        # and the KDP sheets): Portuguese and French on sale since October, Polish published by him on 7 December.
         "editions": [
             ("en", "Courtly Love: Lancelot of the Lake – The Tale of the Cart", "979-8-1748-3268-8"),
             ("ja", "宮廷風恋愛: 湖のランスロ 荷車の物語", "979-8-1752-8571-1"),
@@ -536,6 +564,9 @@ BOOKS = [
             ("ca", "Amor cortès: Lancelot del Llac – El conte de la carreta", "979-8-1768-0995-4"),
             ("de", "Höfische Liebe: Lancelot vom See – Die Erzählung vom Karren", "979-8-1786-1175-3"),
             ("it", "Amore cortese: Lancillotto del Lago – Il racconto della carretta", "979-8-1786-1789-2"),
+            ("pt", "Amor cortês: Lancelote do Lago – O conto da carreta", "979-8-1613-8788-7"),
+            ("fr", "L’Amour courtois\u00a0: Lancelot du Lac – Le Conte de la charrette", "979-8-1613-8122-9"),
+            ("pl", "Miłość dworna: Lancelot z Jeziora – Opowieść o wózku", "979-8-1496-9426-6"),
         ],
     },
 ]
@@ -671,7 +702,21 @@ def gene_italic(text):
 
 
 def rel(depth):
-    return "../" * depth
+    """The way up to the site's top folder. None is for the 404 page, which is served at whatever address was asked
+    for, however deep, so its links start from the root of the site (2026-12-16: it lost its styling below the top)."""
+    return "/" if depth is None else "../" * depth
+
+
+def share_tags(title, description, canonical, has_image):
+    """What X, LinkedIn, Facebook and the like show when a page is shared (Open Graph; X reads the same tags and needs
+    only the card type of its own). Without them each site guesses. A page with a picture adds its own og:image."""
+    if not canonical:
+        return ""  # the 404 page
+    name = title.removesuffix(f" | {SITE['name']}")
+    tags = [("og:type", "website"), ("og:site_name", SITE["name"]), ("og:title", name),
+            ("og:description", description), ("og:url", canonical)]
+    out = "\n".join(f'<meta property="{p}" content="{E(v)}">' for p, v in tags if v)
+    return out + f'\n<meta name="twitter:card" content="{"summary_large_image" if has_image else "summary"}">'
 
 
 def page(title, body, depth, lang="en", head_extra="", description="", canonical=""):
@@ -687,6 +732,7 @@ def page(title, body, depth, lang="en", head_extra="", description="", canonical
 <title>{E(title)}</title>
 {desc}
 {canon}
+{share_tags(title, description, canonical, 'property="og:image"' in head_extra)}
 <link rel="stylesheet" href="{rel(depth)}css/site.css">
 {head_extra}
 </head>
@@ -706,6 +752,18 @@ def page(title, body, depth, lang="en", head_extra="", description="", canonical
 </body>
 </html>
 """
+
+
+def edition_note(work, ed, field):
+    """The work's note ("note" or "note_html") as it stands for this edition, with its record's own contents."""
+    text = work[field]
+    for langs, (old, new) in work.get("note_swaps", {}).items():
+        if ed["lang"] in langs:
+            if text.count(old) != 1:  # the note was reworded and its swap was not
+                raise SystemExit(f"{work['id']} ({ed['lang']}): the note_swaps text is not in the note")
+            english = "https://doi.org/" + meta_for(work["editions"][0]["key"])["doi"]
+            text = text.replace(old, new.replace("{english_doi}", english))
+    return text
 
 
 def edition_url(work, ed):
@@ -792,9 +850,9 @@ def build_edition_page(work, ed):
         translated = meta_for(work["editions"][0]["key"])["title"]
     if ed["lang"] != "en" and translated:
         eng_title = f'<p class="engtitle" lang="en">English title: {gene_italic(translated)}</p>'
-    note = f'<p class="note" lang="en">{E(work["note"])}</p>' if work.get("note") else ""
+    note = f'<p class="note" lang="en">{E(edition_note(work, ed, "note"))}</p>' if work.get("note") else ""
     if work.get("note_html"):  # written by hand, so HTML is allowed (2026-10-14)
-        note_html = work["note_html"]
+        note_html = edition_note(work, ed, "note_html")
         if ed["lang"] != "en":
             # A link to another work opens that work's edition in this page's language, where there is one (owner,
             # 2026-10-30: the Japanese Occurrence theory page's companion link should open the Japanese companion).
@@ -955,7 +1013,9 @@ def build_software_page(sw):
 {sw['note_html']}
 </article>"""
     (out_dir / "index.html").write_text(
-        page(f"{sw['title']} | {SITE['name']}", body, depth, description=sw["description"], canonical=url),
+        page(f"{sw['title']} | {SITE['name']}", body, depth, description=sw["description"], canonical=url,
+             head_extra=f'<meta property="og:image" content="{E(url + img["file"])}">\n'
+                        f'<meta property="og:image:alt" content="{E(img["alt"])}">'),
         encoding="utf-8",
     )
     return url
@@ -1046,7 +1106,7 @@ def build():
     built.append(f"{SITE['url']}/contact.html")
 
     (ROOT / "404.html").write_text(
-        page(f"Page not found | {SITE['name']}", '<h1>Page not found</h1><p><a href="/">Go to the home page</a>.</p>', 0),
+        page(f"Page not found | {SITE['name']}", '<h1>Page not found</h1><p><a href="/">Go to the home page</a>.</p>', None),
         encoding="utf-8",
     )
     # Image entries let search engines find each language's figure (owner, 2026-10-25).
