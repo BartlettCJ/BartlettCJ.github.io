@@ -107,6 +107,17 @@ SECTIONS = [
     ("other", "Other", "other.html", "Other projects and interests."),
 ]
 
+# What search engines show for each section page (its meta description). Kept apart from the short line under each
+# section heading, which stays as it is: Bing Webmaster Tools flagged the 29-45 character descriptions as too short,
+# and the owner approved these longer ones on 19 Dec 2026, without his name in them (the title already carries it).
+SECTION_SEARCH = {
+    "ai": "An essay on artificial superintelligence: Humanity represents unique and priceless data in motion.",
+    "science": ("Occurrence Theory, a review of PROM1-associated retinal degeneration, and six papers in mathematics "
+                "and computation, each with translations into other languages."),
+    "other": ("Courtly Love: Lancelot of the Lake – The Tale of the Cart, a translation with editions in many "
+              "languages, and SiporaPDF, a PDF viewer for Windows."),
+}
+
 # Tabs along the top of every page: the sections, then Contact.
 # Home first (owner, 2026-10-19: "a Home tab to the left of AI"; the name in the header links home too).
 NAV = [("Home", "index.html")] + [(label, fname) for _sid, label, fname, _blurb in SECTIONS] + [("Contact", "contact.html")]
@@ -1047,7 +1058,7 @@ def build():
         body = (f'<h1>{E(label)}</h1>\n{lede}{extra}'
                 f'<div class="cards">\n' + "\n".join(cards) + "\n</div>")
         (ROOT / fname).write_text(
-            page(f"{label} | {SITE['name']}", body, 0, description=blurb,
+            page(f"{label} | {SITE['name']}", body, 0, description=SECTION_SEARCH.get(sid, blurb),
                  canonical=f"{SITE['url']}/{fname}"),
             encoding="utf-8",
         )
