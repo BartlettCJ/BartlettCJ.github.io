@@ -95,6 +95,10 @@ _LOCAL = Path(__file__).parent / "local_settings.json"
 LOCAL_SETTINGS = json.loads(_LOCAL.read_text(encoding="utf-8")) if _LOCAL.exists() else {}
 CONTACT = LOCAL_SETTINGS.get("contact", "")
 
+# The home page's title: name first, then what the site holds, short enough (53 characters) that search results show
+# it whole. The owner's wording, 20 Dec 2026 ("not translations, I take little credit for those"; "add projects").
+HOME_TITLE = "Chris Bartlett: papers, essays, projects and software"
+
 # What Google shows under the site's name in search results (the home page's meta description).
 HOME_DESCRIPTION = ("Chris Bartlett: applied AI specialist, developer, independent researcher, futurist "
                     "and writer on AI, science and medicine, philosophy and cosmology.")
@@ -106,6 +110,15 @@ SECTIONS = [
     ("science", "Science", "science.html", "Scientific papers and essays."),
     ("other", "Other", "other.html", "Other projects and interests."),
 ]
+
+# Each section page's title (browser tab and search results); the heading and the menu tab keep the short label.
+# Bing Webmaster Tools flagged "AI | Chris Bartlett" and the like as too short; approved by the owner 20 Dec 2026, the
+# Other page as "Projects" rather than "Translation" (he takes little credit for the translations).
+SECTION_TITLES = {
+    "ai": "Writing on artificial intelligence",
+    "science": "Science and mathematics papers",
+    "other": "Projects and software",
+}
 
 # What search engines show for each section page (its meta description). Kept apart from the short line under each
 # section heading, which stays as it is: Bing Webmaster Tools flagged the 29-45 character descriptions as too short,
@@ -1058,7 +1071,7 @@ def build():
         body = (f'<h1>{E(label)}</h1>\n{lede}{extra}'
                 f'<div class="cards">\n' + "\n".join(cards) + "\n</div>")
         (ROOT / fname).write_text(
-            page(f"{label} | {SITE['name']}", body, 0, description=SECTION_SEARCH.get(sid, blurb),
+            page(f"{SECTION_TITLES.get(sid, label)} | {SITE['name']}", body, 0, description=SECTION_SEARCH.get(sid, blurb),
                  canonical=f"{SITE['url']}/{fname}"),
             encoding="utf-8",
         )
@@ -1087,7 +1100,7 @@ def build():
         f'<section><h2>Recent work</h2>\n<div class="cards">\n{latest}\n</div>\n</section>'
     )
     (ROOT / "index.html").write_text(
-        page(SITE["name"], body, 0,
+        page(HOME_TITLE, body, 0,
              head_extra=google_tag + f'\n<script type="application/ld+json">{json.dumps(person, ensure_ascii=False)}</script>',
              description=HOME_DESCRIPTION,
              canonical=SITE["url"] + "/"),
