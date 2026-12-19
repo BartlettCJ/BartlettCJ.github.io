@@ -22,3 +22,7 @@
    committed. If it is missing, the build still works and leaves out what it supplies.
 8. **Keep `google4b557c5777779b29.html`** in the site root. It proves ownership to Google Search
    Console; deleting it loses the verification.
+9. **The site has moved to https://chrisbartlett.net** (20 December 2026). The `CNAME` file in the
+   site root names that domain, so GitHub Pages answers every bartlettcj.github.io address with a
+   permanent redirect to the same address there. Keep the file: deleting it brings the old site
+   back and breaks the move. The new site is still built from this repository for now.
