@@ -125,7 +125,8 @@ SECTION_TITLES = {
 # and the owner approved these longer ones on 19 Dec 2026, without his name in them (the title already carries it).
 SECTION_SEARCH = {
     "ai": "An essay on artificial superintelligence: Humanity represents unique and priceless data in motion.",
-    "science": ("Occurrence Theory, a review of PROM1-associated retinal degeneration, and six papers in mathematics "
+    # "seven" since Rare Histories joined the six on 30 Dec 2026 (the count only; the wording is as approved).
+    "science": ("Occurrence Theory, a review of PROM1-associated retinal degeneration, and seven papers in mathematics "
                 "and computation, each with translations into other languages."),
     "other": ("Courtly Love: Lancelot of the Lake – The Tale of the Cart, a translation with editions in many "
               "languages, and SiporaPDF, a PDF viewer for Windows."),
@@ -553,13 +554,57 @@ WORKS = [
             for lang, sub in (("ja", "ja"), ("zh-Hans", "zh-hans"))
         ],
     },
+    # Published on Zenodo by the owner on 30 December 2026 (10.5281/zenodo.25757900, version 1.039, with the Lean
+    # repository made public) and added here the same day at his request. The PDF is the record's own file
+    # (md5 364f898d3f205ccfc3b4bb61960b467d, checked against Zenodo).
+    {
+        "id": "rare-histories",
+        "section": "science",
+        "kind": "Working paper",
+        "path": "papers/rare-histories/",
+        "split_title": True,
+        "note_html": 'Arising from ideas in <a href="/papers/occurrence-theory/"><i>Something is happening: '
+                     'Occurrence Theory</i></a>. The Zenodo record also holds the archive: the LaTeX source, the three '
+                     'programs that check its finite examples with their recorded outputs, and a Lean 4 project that '
+                     'proves every numbered result (code under the MIT licence); the Lean proofs are also on '
+                     '<a href="https://github.com/BartlettCJ/rare-histories-lean">GitHub</a>.'
+                     '<br>It cites the Ring papers: <a href="/papers/one-ring-to-host-it-all/"><i>One Ring to Host It '
+                     'All</i></a>, <a href="/papers/return-of-the-ring/"><i>Return of the Ring</i></a> and '
+                     '<a href="/papers/the-anchored-ring/"><i>The Anchored Ring</i></a>.',
+        "editions": [{
+            "lang": "en", "key": "rare-histories", "dir": "",
+            "pdf_src": Path(r"C:\SiHMath\output\Rare_Histories_v1.039.pdf"),
+            "pdf_name": "rare-histories.pdf",
+            "date": "2026-12-30",
+            "date_line": "Working paper, version 1.039, 30\u00a0December\u00a02026.",
+            "licence": ("CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"),
+            "cite": "Bartlett C. Can a Fixed Future Look Like Chance? Rare Histories and the Price of Memory on a "
+                    "Finite Cycle. Version 1.039. Zenodo, 30 December 2026.",
+        }] + [
+            # The Japanese and Simplified Chinese translations, each its own record (10.5281/zenodo.25794813 and
+            # 10.5281/zenodo.25794874), published by the owner on 30 December 2026 and added here the same day at his
+            # request. Each record also holds the English archive, unchanged. The PDFs are the records' own files
+            # (md5 56e0bba108331ebbff02b89487a3cd6a and 245c0ee2f883a8fad985af5bc80c3849, checked against Zenodo).
+            {
+                "lang": lang, "key": "rare-histories-" + sub, "dir": sub,
+                "pdf_src": Path(r"C:\SiHMath\output") / f"Rare_Histories_v1.039_{lang}.pdf",
+                "pdf_name": "rare-histories-" + sub + ".pdf",
+                "date": "2026-12-30",
+                "date_line": "Working paper, version 1.039. Translation published 30\u00a0December\u00a02026.",
+                "licence": ("CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"),
+                "cite": None, "version": "1.039", "cite_date": "30 December 2026",
+            }
+            for lang, sub in (("ja", "ja"), ("zh-Hans", "zh-hans"))
+        ],
+    },
 ]
 
 # Works in order of importance, which sets the order of cards on the home page and on every section page (owner,
 # 2026-10-19: "My top 4 important works are probably SiH, Prom1, Data in motion, ZWS, Courtly love and then the rest").
 # Courtly Love is a book, listed after the works on its section page. A new work goes in this list, at his say.
 IMPORTANCE = ["occurrence-theory", "prom1", "data-in-motion", "zero-without-stasis", "one-ring", "return-of-the-ring",
-              "the-anchored-ring", "delayed-information", "the-price-of-repair"]
+              "the-anchored-ring", "delayed-information", "the-price-of-repair",
+              "rare-histories"]
 
 # Order of the cards under "Recent work" on the home page (owner, 2026-10-09: PROM1 first; 2026-10-14: the two papers
 # published that day first; 2026-10-19: by importance, as above).
@@ -717,6 +762,11 @@ def shown_titles(work, m):
         # English splits at its full stop, and show the colon full-width again.
         title, sub = m["title"].rsplit(" : ", 1)
         return title.replace(" : ", "："), sub
+    if work.get("split_title") and not m["subtitle"] and "? " in m["title"]:
+        # A title that asks a question splits after its question mark, which stays with the title (30 December 2026,
+        # Rare Histories). Zenodo stores the Chinese full-width question mark as "?"; show it full-width again.
+        title, sub = m["title"].split("? ", 1)
+        return title + ("？" if any("\u3000" <= c <= "\u9fff" for c in title) else "?"), sub
     return m["title"], m["subtitle"]
 
 
@@ -804,6 +854,8 @@ def edition_cite(work, ed, m):
     if ed["lang"] in ("ja", "zh-Hans", "zh-Hant"):
         # Zenodo stores the full-width colon as " : "; show it full-width again, as shown_titles does (2026-12-15).
         title = title.replace(" : ", "：")
+        # ... and the full-width question mark, stored as "? " (30 December 2026, the Chinese Rare Histories).
+        title = title.replace("? ", "？")
     # PROM1's editions give no version or date of their own; later works do (2026-10-15).
     return f"Bartlett C. {title}. Version {ed.get('version', '1.90')}. Zenodo, {ed.get('cite_date', '21 September 2026')}."
 

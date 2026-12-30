@@ -4008,5 +4008,249 @@
     ]
    }
   ]
+ },
+ "rare-histories": {
+  "doi": "10.5281/zenodo.25757900",
+  "titles": [
+   {
+    "title": "Can a Fixed Future Look Like Chance? Rare Histories and the Price of Memory on a Finite Cycle"
+   }
+  ],
+  "descriptions": [
+   {
+    "description": "Imagine the universe is a prerecorded film that repeats forever, and everything that appears random is already written into it.\nHow long would that film have to be to fool the people living inside it?\nOur results lend mathematical weight to a conjecture in Something is happening. Even in an exactly repeating universe, the future can look open to its inhabitants. For any finite memory and any finite run of observations ahead, a single loop can reproduce the odds of independent draws as closely as desired, even after the rarest remembered past.\nGetting the statistics right can be surprisingly cheap. But keeping the future unpredictable to people who remember their past can be extraordinarily expensive. We calculate the price of memory and prove how far it can be reduced.\nSuppose the film shows one coin toss per frame. You start at a uniformly chosen frame. With 1 048 576 frames, every string of up to thirty tosses can have a frequency within one millionth of the fair-coin value. Yet if you know the film, the last twenty tosses tell you exactly which ten come next. Matching the odds of every bet on those ten tosses to the same accuracy after every twenty-toss past takes 1 073 741 824 frames.\nWith a biased coin we can shorten the film by showing rare pasts more often. Take a coin with a one-in-five chance of heads and allow an error of up to 25 percentage points in the probability of any event in the next block of tosses. Compared with keeping every past within a fixed percentage of its natural frequency, we save exactly one bit per remembered toss in the leading term, a factor of two in length.\nFor independent draws from a finite alphabet with positive probabilities, the least length N satisfies log2 N = nH + rRε + O(√n) for n future letters, r = O(n) remembered letters and fixed tolerance 0 < ε < 1. Here H is the entropy per draw. An optimal stopping problem determines the memory price Rε. We find when the usual Gaussian correction fails.\nFor any stationary source on a finite alphabet we can make a ring of any prescribed size with every word count in error by less than the word's length. This sharp bound gives a linear answer to a question of Avigad. We give exact finite bounds for two letters and a sharp bound for pairs on any fixed alphabet. Every numbered result is also proved in Lean 4.",
+    "descriptionType": "Abstract"
+   },
+   {
+    "description": "Working paper, version 1.039. Arising from ideas in Something is happening: Occurrence Theory (DOI 10.5281/zenodo.22875288).\nRelated papers by the author, cited in this paper: the Ring papers, One Ring to Host It All: Fixed-Capacity Circular Realizations of Finite Functional Trajectories; Return of the Ring: Whole-Number Certificates for Every Endpoint Total; The Anchored Ring: Least Supplies, Best Hosts and Random Arrangements.\nFiles: the paper (PDF), and an archive with its LaTeX source, the three programs that check its finite examples with their recorded outputs, and a Lean 4 project that proves every numbered result. Text and data: CC BY 4.0. Code: MIT.\nAuthor's website: chrisbartlett.net",
+    "descriptionType": "Other"
+   }
+  ],
+  "language": "en",
+  "publicationYear": 2026,
+  "dates": [
+   {
+    "date": "2026-12-30",
+    "dateType": "Issued"
+   }
+  ],
+  "rights": [
+   {
+    "rights": "Creative Commons Attribution 4.0 International",
+    "rightsUri": "https://creativecommons.org/licenses/by/4.0/legalcode",
+    "schemeUri": "https://spdx.org/licenses/",
+    "rightsIdentifier": "cc-by-4.0",
+    "rightsIdentifierScheme": "SPDX"
+   },
+   {
+    "rights": "MIT License",
+    "rightsUri": "https://opensource.org/licenses/MIT",
+    "schemeUri": "https://spdx.org/licenses/",
+    "rightsIdentifier": "mit",
+    "rightsIdentifierScheme": "SPDX"
+   },
+   {
+    "rights": "© 2026 Chris Bartlett",
+    "rightsUri": "http://rightsstatements.org/vocab/InC/1.0/"
+   }
+  ],
+  "types": {
+   "ris": "RPRT",
+   "bibtex": "article",
+   "citeproc": "article-journal",
+   "schemaOrg": "ScholarlyArticle",
+   "resourceType": "Working paper",
+   "resourceTypeGeneral": "Text"
+  },
+  "version": "1.039",
+  "subjects": [
+   "circular words",
+   "word frequencies",
+   "conditional total variation",
+   "stationary processes",
+   "optimal stopping",
+   "prefix-free sets",
+   "source resolvability",
+   "de Bruijn sequences",
+   "integer rounding",
+   "transportation problems",
+   "Eulerian circuits",
+   "formal verification"
+  ],
+  "creators": [
+   {
+    "name": "Bartlett, Chris",
+    "nameType": "Personal",
+    "givenName": "Chris",
+    "familyName": "Bartlett",
+    "affiliation": [
+     "Independent Researcher"
+    ],
+    "nameIdentifiers": [
+     {
+      "nameIdentifier": "0009-0001-3323-0131",
+      "nameIdentifierScheme": "ORCID"
+     }
+    ]
+   }
+  ]
+ },
+ "rare-histories-ja": {
+  "doi": "10.5281/zenodo.25794813",
+  "titles": [
+   {
+    "title": "未来が決まっていても偶然に見えるか : 有限サイクル上のまれな履歴と記憶の代価"
+   }
+  ],
+  "descriptions": [
+   {
+    "description": "宇宙はあらかじめ撮影されたフィルムで、いつまでも繰り返し上映されると想像してみよう。偶然に見えることも、すべてすでにそこに書き込まれている。\nその中で暮らす人々をだますには、フィルムはどれほど長くなければならないだろうか。\n本論文の結果は、『何かが起こっている』の予想に数学的な重みを与える。まったく同じことを繰り返す宇宙でも、住人には未来が開かれているように見えることがある。記憶の長さも今後の観測回数も有限なら、覚えている過去がどれほどまれでも、1つの輪でその後の確率を独立な抽出の場合にいくらでも近づけられる。\n統計を正しく再現するのは驚くほど安く済むことがある。だが、過去を覚えている人々にとって未来を予測できないままにしておくには、途方もない費用がかかりうる。記憶の代価を求め、どこまで減らせるかを証明する。\nフィルムの1コマに硬貨投げが1回ずつ映るとしよう。見始めるコマは等確率で選ぶ。1 048 576コマあれば、30回までのどの並びも、頻度と公平な硬貨での確率との差を100万分の1以内にできる。だが、フィルムを知っていれば、直前の20回から次の10回の出目が正確にわかる。直前の20回がどう出ても、次の10回に関するあらゆる賭けの的中確率を同じ精度で再現するには、1 073 741 824コマが要る。\n偏りのある硬貨なら、まれな過去を多く映せばフィルムを短くできる。表の確率を5分の1とし、次の一連の硬貨投げでどの事象の確率にも25パーセントポイントまでの誤差を許す。どの過去も頻度を本来の値から一定割合以内に保つ場合に比べ、主要項では覚えている1回ごとにちょうど1ビットを節約し、長さを半減できる。\n有限アルファベットから各文字を正の確率で独立に抽出するとき、最小の長さNはlog2 N = nH + rRε + O(√n)を満たす。未来はn文字、記憶はr = O(n)文字で、許容誤差0 < ε < 1は固定する。Hは1回の抽出当たりのエントロピーである。記憶の代価Rεは最適停止問題で決まる。通常の正規分布による補正がいつ成り立たなくなるかも示す。\n有限アルファベット上の任意の定常情報源に対し、どの語も出現回数の誤差が語長未満となる輪を任意の大きさで作れる。この鋭い上界はAvigadの問いに線形の答えを与える。文字が2種類の場合の厳密な有限の界と、任意の固定アルファベット上の文字対の鋭い上界を与える。番号付きの結果はすべてLean 4でも証明されている。",
+    "descriptionType": "Abstract"
+   },
+   {
+    "description": "Japanese translation of the English working paper Can a Fixed Future Look Like Chance? Rare Histories and the Price of Memory on a Finite Cycle, version 1.039 (DOI 10.5281/zenodo.25757900), made by AI systems under the author's direction. The English is authoritative where the two differ. The archive attached here is the English record's archive, unchanged and in English: the LaTeX source, the three programs that check the paper's finite examples with their recorded outputs, and the Lean 4 project that proves every numbered result.\nArising from ideas in Something is happening: Occurrence Theory (DOI 10.5281/zenodo.22875288). Related papers by the author, cited in this paper: the Ring papers, One Ring to Host It All (English, DOI 10.5281/zenodo.23755207; Japanese translation すべてを宿す一つの輪, DOI 10.5281/zenodo.23874751); Return of the Ring (English, DOI 10.5281/zenodo.24121981; Japanese translation 輪の帰還, DOI 10.5281/zenodo.24195709); The Anchored Ring (English, DOI 10.5281/zenodo.24731159; Japanese translation 錨を備えた輪, DOI 10.5281/zenodo.24784868).\nAuthor's website: chrisbartlett.net",
+    "descriptionType": "Other"
+   }
+  ],
+  "language": "ja",
+  "publicationYear": 2026,
+  "dates": [
+   {
+    "date": "2026-12-30",
+    "dateType": "Issued"
+   }
+  ],
+  "rights": [
+   {
+    "rights": "Creative Commons Attribution 4.0 International",
+    "rightsUri": "https://creativecommons.org/licenses/by/4.0/legalcode",
+    "schemeUri": "https://spdx.org/licenses/",
+    "rightsIdentifier": "cc-by-4.0",
+    "rightsIdentifierScheme": "SPDX"
+   },
+   {
+    "rights": "© 2026 Chris Bartlett",
+    "rightsUri": "http://rightsstatements.org/vocab/InC/1.0/"
+   }
+  ],
+  "types": {
+   "ris": "RPRT",
+   "bibtex": "article",
+   "citeproc": "article-journal",
+   "schemaOrg": "ScholarlyArticle",
+   "resourceType": "Working paper",
+   "resourceTypeGeneral": "Text"
+  },
+  "version": "1.039",
+  "subjects": [
+   "巡回文字列",
+   "語の出現頻度",
+   "条件付き全変動距離",
+   "定常過程",
+   "最適停止",
+   "接頭辞自由集合",
+   "情報源の分解能",
+   "de Bruijn系列",
+   "整数への丸め",
+   "輸送問題",
+   "Euler回路",
+   "形式検証"
+  ],
+  "creators": [
+   {
+    "name": "Bartlett, Chris",
+    "nameType": "Personal",
+    "givenName": "Chris",
+    "familyName": "Bartlett",
+    "affiliation": [
+     "Independent Researcher"
+    ],
+    "nameIdentifiers": [
+     {
+      "nameIdentifier": "0009-0001-3323-0131",
+      "nameIdentifierScheme": "ORCID"
+     }
+    ]
+   }
+  ]
+ },
+ "rare-histories-zh-hans": {
+  "doi": "10.5281/zenodo.25794874",
+  "titles": [
+   {
+    "title": "既定的未来能显得随机吗? 有限循环上的罕见历史与记忆的代价"
+   }
+  ],
+  "descriptions": [
+   {
+    "description": "设想宇宙是一部预先录好、永远循环放映的影片,一切看似随机的事都已写在其中。\n这部影片得有多长,才能瞒过生活在其中的人?\n我们的结果为《有事正在发生》中的一个猜想提供了数学上的支持。即使宇宙周而复始,分毫不差,生活在其中的人也可能觉得未来尚未确定。只要记忆长度和接下来的观测次数都有限,哪怕记住的是最罕见的过去,用一个循环也能以任意精度再现独立抽取时的概率。\n让统计结果吻合,代价可以低得出奇。可要让记得过去的人依然无法预测未来,代价却可能高得惊人。我们算出了记忆的代价,并证明了它最多能降低多少。\n假设影片每帧记录一次抛硬币的结果。你从随机选出的一帧看起,每帧机会均等。影片有1 048 576 帧时,任意一串不超过30 次的抛掷结果,其出现频率都能与抛公平硬币时的概率相差不到百万分之一。可只要你熟悉影片,凭刚过去的20 次结果就能准确说出接下来10 次的结果。要在每种可能的20 次结果之后,让押这10 次的每一注都有同样精确的胜算,就得用1 073 741 824 帧。\n硬币若有偏,让罕见的过去更常出现就能缩短影片。设抛出正面的概率为五分之一,允许下一组抛掷中任一事件的概率有最多25 个百分点的误差。与把每种过去的频率都控制在其自然频率上下固定百分比以内相比,按主项算,每记住一次抛掷就恰好省下一个比特,也就是长度减半。\n从有限字母表中独立抽取字母,若各字母的概率均为正,则对未来的n 个字母、记住的r = O(n) 个字母和固定容差0 < ε < 1,最短长度N满足log2 N = nH + rRε + O(√n)。这里H是每次抽取的熵。记忆的代价Rε由一个最优停止问题确定。我们还确定了通常的高斯修正项何时失效。\n对有限字母表上的任意平稳信源,我们都能按任意指定的长度构造一个圈,使每个词的计数误差都小于词长。这个最优界为Avigad提出的一个问题给出了线性的答案。我们给出了二字母情形的精确有限界,以及任意固定字母表上字母对的最优界。每个编号结果也都在Lean 4中得到证明。",
+    "descriptionType": "Abstract"
+   },
+   {
+    "description": "Simplified Chinese translation of the English working paper Can a Fixed Future Look Like Chance? Rare Histories and the Price of Memory on a Finite Cycle, version 1.039 (DOI 10.5281/zenodo.25757900), made by AI systems under the author's direction. The English is authoritative where the two differ. The archive attached here is the English record's archive, unchanged and in English: the LaTeX source, the three programs that check the paper's finite examples with their recorded outputs, and the Lean 4 project that proves every numbered result.\nArising from ideas in Something is happening: Occurrence Theory (DOI 10.5281/zenodo.22875288). Related papers by the author, cited in this paper: the Ring papers, One Ring to Host It All (English, DOI 10.5281/zenodo.23755207; Simplified Chinese translation 一圈承载一切, DOI 10.5281/zenodo.23876142); Return of the Ring (English, DOI 10.5281/zenodo.24121981; Simplified Chinese translation 圈之归来, DOI 10.5281/zenodo.24195717); The Anchored Ring (English, DOI 10.5281/zenodo.24731159; Simplified Chinese translation 锚定之圈, DOI 10.5281/zenodo.24785196).\nAuthor's website: chrisbartlett.net",
+    "descriptionType": "Other"
+   }
+  ],
+  "language": "zh",
+  "publicationYear": 2026,
+  "dates": [
+   {
+    "date": "2026-12-30",
+    "dateType": "Issued"
+   }
+  ],
+  "rights": [
+   {
+    "rights": "Creative Commons Attribution 4.0 International",
+    "rightsUri": "https://creativecommons.org/licenses/by/4.0/legalcode",
+    "schemeUri": "https://spdx.org/licenses/",
+    "rightsIdentifier": "cc-by-4.0",
+    "rightsIdentifierScheme": "SPDX"
+   },
+   {
+    "rights": "© 2026 Chris Bartlett",
+    "rightsUri": "http://rightsstatements.org/vocab/InC/1.0/"
+   }
+  ],
+  "types": {
+   "ris": "RPRT",
+   "bibtex": "article",
+   "citeproc": "article-journal",
+   "schemaOrg": "ScholarlyArticle",
+   "resourceType": "Working paper",
+   "resourceTypeGeneral": "Text"
+  },
+  "version": "1.039",
+  "subjects": [
+   "循环词",
+   "词频",
+   "条件全变差距离",
+   "平稳过程",
+   "最优停止",
+   "无前缀集",
+   "信源可分辨性",
+   "de Bruijn序列",
+   "整数舍入",
+   "运输问题",
+   "欧拉回路",
+   "形式验证"
+  ],
+  "creators": [
+   {
+    "name": "Bartlett, Chris",
+    "nameType": "Personal",
+    "givenName": "Chris",
+    "familyName": "Bartlett",
+    "affiliation": [
+     "Independent Researcher"
+    ],
+    "nameIdentifiers": [
+     {
+      "nameIdentifier": "0009-0001-3323-0131",
+      "nameIdentifierScheme": "ORCID"
+     }
+    ]
+   }
+  ]
  }
 }
